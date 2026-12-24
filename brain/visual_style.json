@@ -1,0 +1,26 @@
+{
+  "resolution": [1080, 1920],
+  "fps": 30,
+  "palette": {
+    "bg_top": [12, 16, 28],
+    "bg_bottom": [24, 34, 58],
+    "accent": [255, 204, 64],
+    "text": [245, 247, 252],
+    "muted": [155, 168, 195]
+  },
+  "animation_keywords": [
+    "procedural modeling",
+    "PBR materials",
+    "instanced foliage",
+    "soft shadows",
+    "particle systems",
+    "bloom",
+    "color grading"
+  ],
+  "voice_pool": [
+    "en-US-AndrewMultilingualNeural",
+    "en-US-BrianMultilingualNeural",
+    "en-US-AvaMultilingualNeural"
+  ],
+  "caption_max_words": 4
+}
