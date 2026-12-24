@@ -11,6 +11,7 @@ permissions:
 jobs:
   run-autobrain:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -20,16 +21,21 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install dependencies
+      - name: Install FFmpeg & fonts
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+
+      - name: Install Python dependencies
         run: pip install -r requirements.txt
 
-      - name: Run AutoBrain
+      - name: Run AutoBrain v2
         env:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: python autobrain.py
 
       - name: Commit updated /brain
@@ -37,6 +43,6 @@ jobs:
           git config user.name "AutoBrain Bot"
           git config user.email "autobrain@users.noreply.github.com"
           git add brain/
-          git diff --staged --quiet || git commit -m "chore(brain): update research log"
+          git diff --staged --quiet || git commit -m "chore(brain): log upload and learnings"
           git push
           
