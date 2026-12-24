@@ -1,0 +1,17 @@
+{
+  "version": "1.0",
+  "mode": "auto_publish",
+  "niche": "high_rpm_educational_and_stories",
+  "upload_target_per_day": 1,
+  "animation_keywords": [
+    "procedural modeling",
+    "PBR materials",
+    "instanced foliage",
+    "soft shadows",
+    "particle systems",
+    "bloom",
+    "color grading"
+  ],
+  "max_short_seconds": 58,
+  "last_updated": "2026-12-24"
+}
