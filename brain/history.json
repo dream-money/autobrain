@@ -19,6 +19,11 @@
     "voice": "en-US-AvaMultilingualNeural",
     "scenes": 6,
     "duration": 29.8,
-    "learning_note": "Using a financial analogy for brain chemistry provides an immediate mental model that anchors viewer curiosity past the critical 3-second mark."
+    "learning_note": "Using a financial analogy for brain chemistry provides an immediate mental model that anchors viewer curiosity past the critical 3-second mark.",
+    "analytics_views": 0,
+    "engaged_views": 0,
+    "stayed_to_watch": 0.0,
+    "retention": 0.0,
+    "avg_view_duration": 0.0
   }
 ]
