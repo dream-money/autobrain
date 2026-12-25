@@ -1,11 +1,27 @@
+import json
 import os
 from datetime import datetime, timezone
+
 import requests
 from ddgs import DDGS
 from google import genai
+from google.auth.transport.requests import Request
+from google.oauth2.credentials import Credentials
+from googleapiclient.discovery import build
 from groq import Groq
 
 os.makedirs("brain", exist_ok=True)
+
+SCOPES = [
+    "https://www.googleapis.com/auth/youtube.upload",
+    "https://www.googleapis.com/auth/youtube.readonly",
+    "https://www.googleapis.com/auth/gmail.readonly",
+    "https://www.googleapis.com/auth/drive.file",
+]
+
+TARGET_STAYED = 75.0
+TARGET_RETENTION = 80.0
+STREAK_GOAL = 5
 
 
 def load_text(path: str, limit: int = 3500) -> str:
@@ -13,6 +29,18 @@ def load_text(path: str, limit: int = 3500) -> str:
         return ""
     with open(path, "r", encoding="utf-8") as f:
         return f.read()[-limit:]
+
+
+def load_json(path: str, default):
+    if os.path.exists(path):
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return default
+
+
+def save_json(path: str, data):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
 
 
 def send_telegram(message: str):
@@ -28,6 +56,92 @@ def send_telegram(message: str):
         ).raise_for_status()
     except Exception as e:
         print(f"Telegram error: {e}")
+
+
+def get_google_creds():
+    if not os.environ.get("GOOGLE_REFRESH_TOKEN"):
+        return None
+    creds = Credentials(
+        token=None,
+        refresh_token=os.environ["GOOGLE_REFRESH_TOKEN"],
+        token_uri="https://oauth2.googleapis.com/token",
+        client_id=os.environ["GOOGLE_CLIENT_ID"],
+        client_secret=os.environ["GOOGLE_CLIENT_SECRET"],
+        scopes=SCOPES,
+    )
+    creds.refresh(Request())
+    return creds
+
+
+def fetch_uploaded_feedback(history: list) -> tuple[str, dict]:
+    """Pull live views, likes, comments from recent uploads and evaluate streak."""
+    state = load_json(
+        "brain/performance_state.json",
+        {"mode": "SPRINT_IMPROVE", "streak": 0, "videos_checked": []},
+    )
+    recent_ids = [h["video_id"] for h in history[-5:] if h.get("video_id")]
+    if not recent_ids:
+        return "No uploaded videos in history yet.", state
+
+    creds = get_google_creds()
+    if not creds:
+        return "Google creds unavailable; skipping YouTube feedback.", state
+
+    yt = build("youtube", "v3", credentials=creds)
+    resp = yt.videos().list(
+        part="snippet,statistics", id=",".join(recent_ids)
+    ).execute()
+
+    lines = []
+    streak = 0
+    for item in resp.get("items", []):
+        vid = item["id"]
+        title = item["snippet"]["title"]
+        stats = item.get("statistics", {})
+        views = int(stats.get("viewCount", 0))
+        likes = int(stats.get("likeCount", 0))
+        comments_cnt = int(stats.get("commentCount", 0))
+        like_rate = (likes / views * 100) if views > 0 else 0.0
+
+        # Fetch up to 3 top comments to read audience reaction
+        sample_comments = []
+        try:
+            c_res = yt.commentThreads().list(
+                part="snippet", videoId=vid, maxResults=3, textFormat="plainText"
+            ).execute()
+            for c in c_res.get("items", []):
+                txt = c["snippet"]["topLevelComment"]["snippet"]["textDisplay"]
+                sample_comments.append(txt[:120].replace("\n", " "))
+        except Exception:
+            pass
+
+        lines.append(
+            f"- {title} ({vid}): {views} views | {likes} likes ({like_rate:.1f}%) | {comments_cnt} comments"
+        )
+        if sample_comments:
+            lines.append("  Audience reactions: " + " || ".join(sample_comments))
+
+    # Check if user/analytics logged stayed_to_watch & retention in history.json
+    recent_5 = history[-STREAK_GOAL:]
+    if len(recent_5) == STREAK_GOAL and all(
+        float(v.get("stayed_to_watch", 0)) >= TARGET_STAYED
+        and float(v.get("retention", 0)) >= TARGET_RETENTION
+        for v in recent_5
+    ):
+        state["mode"] = "STEADY_SCALE"
+        state["streak"] = STREAK_GOAL
+    else:
+        state["mode"] = "SPRINT_IMPROVE"
+        state["streak"] = sum(
+            1
+            for v in recent_5
+            if float(v.get("stayed_to_watch", 0)) >= TARGET_STAYED
+            and float(v.get("retention", 0)) >= TARGET_RETENTION
+        )
+
+    state["last_checked"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    save_json("brain/performance_state.json", state)
+    return "\n".join(lines), state
 
 
 def call_llm(prompt: str) -> str:
@@ -51,7 +165,7 @@ def call_llm(prompt: str) -> str:
         resp = client.chat.completions.create(
             model="llama-3.3-70b-versatile",
             messages=[{"role": "user", "content": prompt}],
-            temperature=0.6,
+            temperature=0.7,
         )
         return resp.choices[0].message.content.strip()
 
@@ -74,66 +188,83 @@ def gather_live_web_results(queries: list[str]) -> str:
     return "\n".join(notes) if notes else "No live search snippets returned."
 
 
-def run_open_research() -> str:
+def run_open_research() -> tuple[str, str]:
+    history = load_json("brain/history.json", [])
     learnings = load_text("brain/learnings.md")
-    history = load_text("brain/history.json")
+    yt_feedback, state = fetch_uploaded_feedback(history)
+    mode = state["mode"]
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
-    # Step 1: Let the LLM freely choose its own search queries
-    q_prompt = f"""Today is {today}. You are the autonomous research brain for YouTube Shorts channel "Dream ideal" (dream-money/autobrain).
-Past uploads: {history[:1000]}
-Existing learnings: {learnings[:1000]}
+    goal_text = (
+        "Goal NOT YET HIT (need 5 Shorts in a row with >75% stayed-to-watch and >80% retention). "
+        "Search aggressively for anything that improves hooks, pacing, procedural 2D/3D visuals, "
+        "TTS realism, niches, and monetization earnings."
+        if mode == "SPRINT_IMPROVE"
+        else "Goal HIT! Focus on studying top-performing videos, sustaining high RPM, and scaling."
+    )
 
-Decide 4 smart, diverse web search queries to run right now covering:
-- Free YouTube Shorts rendering/motion graphics tools for Python/FFmpeg/CPU
-- YouTube monetization or Shorts algorithm updates
-- Free expressive TTS voice updates
-- Trending psychology, science, or mystery topics
+    q_prompt = f"""Today is {today}. Mode: {mode}.
+{goal_text}
 
+Recent channel uploads & audience reaction:
+{yt_feedback}
+
+Existing learnings:
+{learnings[:800]}
+
+Decide 4 smart, diverse web search queries to run right now to reach the earning goal faster.
 Return ONLY 4 plain lines (one search query per line, no bullets or numbers)."""
 
     raw_queries = call_llm(q_prompt)
-    queries = [line.strip("- *1234567890. ") for line in raw_queries.splitlines() if line.strip()][:4]
-    print("Auto-generated queries:", queries)
-
-    # Step 2: Run free web search via ddgs (zero API key / no 429 quota)
+    queries = [
+        line.strip("- *1234567890. ")
+        for line in raw_queries.splitlines()
+        if line.strip()
+    ][:4]
     web_snippets = gather_live_web_results(queries)
 
-    # Step 3: Synthesize into /brain/daily_knowledge.md
-    synth_prompt = f"""Today is {today}. Summarize these live search findings into a clean Markdown briefing for the "Dream ideal" YouTube Shorts repo (dream-money/autobrain).
+    synth_prompt = f"""Today is {today}. Mode: {mode} (Streak: {state['streak']}/{STREAK_GOAL}).
+Synthesize a concise, actionable Markdown briefing for the "Dream ideal" YouTube Shorts repo (dream-money/autobrain).
+
+RECENT CHANNEL PERFORMANCE & AUDIENCE COMMENTS:
+{yt_feedback}
 
 LIVE WEB RESULTS:
 {web_snippets}
 
 Use these exact sections:
-### 1. New Discoveries & Trends
-(3-5 crisp bullet points based on the search results above)
-### 2. Actionable Upgrades for AutoBrain
-(2-3 specific improvements worth considering for autobrain.py or visuals)
-### 3. Fresh High-Potential Video Ideas
-(3 unique ideas NOT in our history, each with a hook angle and High/Medium potential)
-### 4. One Core Learning Rule to Remember
-(1 single sentence to keep following)"""
+### 1. Channel Reaction & Performance Diagnosis
+(2-3 bullets analyzing what our uploaded videos & comments indicate)
+### 2. New Discoveries & Earning Methods
+(3-5 crisp bullets from the live search results)
+### 3. Next Upgrades for AutoBrain
+(2-3 concrete changes to raise stayed-to-watch above 75% and retention above 80%)
+### 4. Fresh Video Ideas (No Repeats)
+(3 ideas with hook angle and High/Medium viral potential)
+### 5. One Core Rule to Lock In
+(1 single sentence)"""
 
-    return call_llm(synth_prompt)
+    return call_llm(synth_prompt), mode
 
 
-def save_knowledge(report: str):
+def save_knowledge(report: str, mode: str):
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     with open("brain/daily_knowledge.md", "w", encoding="utf-8") as f:
-        f.write(f"# Daily AutoBrain Knowledge ({now})\n\n{report}\n")
+        f.write(f"# Daily AutoBrain Knowledge ({now} | Mode: {mode})\n\n{report}\n")
 
     with open("brain/research_log.md", "a", encoding="utf-8") as f:
-        f.write(f"\n---\n## Auto-Research: {now}\n{report}\n")
+        f.write(f"\n---\n## Auto-Research ({mode}): {now}\n{report}\n")
 
 
 def main():
     try:
-        report = run_open_research()
-        save_knowledge(report)
+        report, mode = run_open_research()
+        save_knowledge(report, mode)
         preview = report.replace("<", "&lt;").replace(">", "&gt;")
-        send_telegram(f"<b>AutoBrain Self-Research Complete</b>\n\n{preview[:3500]}")
-        print("Research completed and saved to /brain.")
+        send_telegram(
+            f"<b>AutoBrain 3h Research ({mode})</b>\n\n{preview[:3500]}"
+        )
+        print(f"Research completed in {mode} mode.")
     except Exception as e:
         send_telegram(f"<b>AutoBrain Research Error</b>\n<code>{e}</code>")
         raise
