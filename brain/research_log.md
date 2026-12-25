@@ -115,3 +115,9 @@ Never output a video where the first three seconds lack both an aggressive visua
 
 ### 5. One Core Rule to Lock In
 Never let a video spend more than three seconds without a radical shift in visual state or audio intensity.
+
+## Upload (v3): 2026-12-25 14:42 UTC
+- **Title:** The Dopamine Debt Trap
+- **Video:** https://youtube.com/shorts/dvVNP94d1w0
+- **Voice:** `en-US-AvaMultilingualNeural` | **Scenes:** 6 | **Duration:** 29.8s
+- **Self-Learning Note:** Using a financial analogy for brain chemistry provides an immediate mental model that anchors viewer curiosity past the critical 3-second mark.

@@ -11,5 +11,14 @@
     "stayed_to_watch": 0.0,
     "retention": 0.0,
     "avg_view_duration": 0.0
+  },
+  {
+    "date": "2026-12-25 14:42 UTC",
+    "video_id": "dvVNP94d1w0",
+    "title": "The Dopamine Debt Trap",
+    "voice": "en-US-AvaMultilingualNeural",
+    "scenes": 6,
+    "duration": 29.8,
+    "learning_note": "Using a financial analogy for brain chemistry provides an immediate mental model that anchors viewer curiosity past the critical 3-second mark."
   }
 ]

@@ -1,0 +1,5 @@
+
+## Visual QA: The Dopamine Debt Trap (2026-12-25 14:42 UTC)
+* **Caption Issues:** Severe redundancy and layout clutter; the massive top auto-captions duplicate or clash with the bold headlines inside the center cards (e.g., "bankrupt by noon" is plastered at the top while simultaneously written below it), leading to visual noise and poor hierarchy.
+* **Scroll-Stopping Power:** The visuals are far too static, plain, and repetitive—using the exact same centered dark card layout across all three frames with minimal background motion, which will cause viewers to swipe away instantly.
+* **Specific Fix:** Remove the top auto-generated captions entirely to eliminate redundancy, and instead animate the central card elements with dynamic transitions or replace the plain backgrounds with engaging B-roll/motion graphics.
