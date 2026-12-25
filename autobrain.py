@@ -124,7 +124,7 @@ def extract_json(raw: str) -> dict:
     return json.loads(cleaned[start : end + 1])
 
 
-def generate_script(history: list, learnings: str, rules: str, daily_knowledge: str) -> dict:
+def generate_script(history: list, learnings: str, rules: str, daily_knowledge: str, visual_qa: str) -> dict:
     past_titles = [h.get("title", "") for h in history[-25:]]
     prompt = f"""You are AutoBrain v3, an autonomous YouTube Shorts director for the channel "Dream ideal".
 
@@ -137,12 +137,16 @@ Past learnings:
 Today's autonomous web research (use these insights & ideas when relevant):
 {daily_knowledge}
 
+Recent Visual QA feedback from our own previous videos (avoid repeating these mistakes):
+{visual_qa}
+
 Recently used titles (DO NOT repeat these topics or phrasing):
 {json.dumps(past_titles)}
 
 Task:
 Pick ONE fresh, fascinating, high-retention topic about human psychology, weird science, clever historical tricks, or everyday hidden mysteries.
 Write a natural, conversational 38–50 second narration (~100–125 words) with a strong curiosity hook in the first 2 seconds and natural pauses ("..." or "—").
+Make the final sentence loop cleanly back into the first sentence for higher replay retention.
 Also split the story into EXACTLY 6 short visual scenes (each with a punchy 2-4 word title and a 1-sentence visual caption card) so the screen changes every few seconds.
 
 Return ONLY valid JSON with these exact keys:
@@ -214,7 +218,6 @@ def render_scene_image(scene: dict, idx: int, total: int, out_png: str):
     img = Image.new("RGB", (w, h))
     draw = ImageDraw.Draw(img)
 
-    # Vertical color-graded backdrop
     for y in range(h):
         t = y / (h - 1)
         r = int(top[0] + (bot[0] - top[0]) * t)
@@ -222,7 +225,6 @@ def render_scene_image(scene: dict, idx: int, total: int, out_png: str):
         b = int(top[2] + (bot[2] - top[2]) * t)
         draw.line([(0, y), (w, y)], fill=(r, g, b))
 
-    # Ambient depth orbs & subtle geometric grid
     overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     od = ImageDraw.Draw(overlay)
     for gx in range(0, w, 120):
@@ -235,7 +237,6 @@ def render_scene_image(scene: dict, idx: int, total: int, out_png: str):
     od.ellipse((ox, oy, ox + 780, oy + 780), fill=(accent[0], accent[1], accent[2], 38))
     od.ellipse((w - ox - 500, h - oy - 400, w - ox + 220, h - oy + 320), fill=(255, 255, 255, 18))
 
-    # Floating particles
     rng = random.Random(1000 + idx * 77 + hash(scene.get("headline", "")) & 0xFFFF)
     for _ in range(55):
         px = rng.randint(40, w - 40)
@@ -244,26 +245,22 @@ def render_scene_image(scene: dict, idx: int, total: int, out_png: str):
         alpha = rng.randint(70, 210)
         od.ellipse((px - pr, py - pr, px + pr, py + pr), fill=(255, 255, 255, alpha))
 
-    # Center decorative card glass frame
     od.rounded_rectangle((78, 520, w - 78, 1140), radius=42, fill=(10, 14, 26, 155), outline=(accent[0], accent[1], accent[2], 140), width=4)
     img = Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
     draw = ImageDraw.Draw(img)
 
-    # Top progress bar
     bar_margin = 80
     bar_w = w - 2 * bar_margin
     draw.rounded_rectangle((bar_margin, 110, bar_margin + bar_w, 126), radius=8, fill=(50, 58, 78))
     fill_w = int(bar_w * ((idx + 1) / total))
     draw.rounded_rectangle((bar_margin, 110, bar_margin + fill_w, 126), radius=8, fill=accent)
 
-    # Top counter + channel tag
     font_meta = load_font(34, bold=True)
     draw.text((bar_margin, 155), f"SCENE 0{idx + 1} / 0{total}", font=font_meta, fill=accent)
     brand = "DREAM IDEAL"
     bb_b = draw.textbbox((0, 0), brand, font=font_meta)
     draw.text((w - bar_margin - (bb_b[2] - bb_b[0]), 155), brand, font=font_meta, fill=(210, 220, 240))
 
-    # Scene label pill
     font_pill = load_font(34, bold=True)
     label = scene.get("label", f"PART {idx + 1}").upper()[:18]
     bb_p = draw.textbbox((0, 0), label, font=font_pill)
@@ -271,7 +268,6 @@ def render_scene_image(scene: dict, idx: int, total: int, out_png: str):
     draw.rounded_rectangle((w // 2 - pw // 2, 575, w // 2 + pw // 2, 645), radius=35, fill=accent)
     draw.text((w // 2 - (bb_p[2] - bb_p[0]) // 2, 591), label, font=font_pill, fill=(14, 18, 28))
 
-    # Big headline inside card
     font_head = load_font(78, bold=True)
     headline = scene.get("headline", "").upper()
     wrapped = textwrap.wrap(headline, width=14)
@@ -281,7 +277,6 @@ def render_scene_image(scene: dict, idx: int, total: int, out_png: str):
         draw.text((w // 2 - (bb[2] - bb[0]) // 2, y_cur), line, font=font_head, fill=(248, 250, 255))
         y_cur += 94
 
-    # Subtext inside card
     font_sub = load_font(42, bold=False)
     sub = scene.get("subtext", "")
     wrapped_sub = textwrap.wrap(sub, width=28)
@@ -304,7 +299,6 @@ def render_multi_scene_video(scenes: list, mp3_path: str, srt_path: str, out_mp4
         clip = f"out/clip_{i}.mp4"
         render_scene_image(sc, i, num, png)
 
-        # Alternating gentle zoom-in / zoom-out for visual motion
         if i % 2 == 0:
             z_expr = "min(zoom+0.0012,1.10)"
         else:
@@ -357,6 +351,50 @@ def render_multi_scene_video(scenes: list, mp3_path: str, srt_path: str, out_mp4
     )
 
 
+def inspect_rendered_video(video_path: str, duration: float, title: str) -> str:
+    """Extract 3 frames from the rendered Short and have Gemini critique the visuals."""
+    gemini_key = os.environ.get("GEMINI_API_KEY")
+    if not gemini_key:
+        return "Visual QA skipped (no GEMINI_API_KEY)."
+
+    timestamps = [1.0, max(duration * 0.45, 2.0), max(duration * 0.85, 3.0)]
+    images = []
+    for i, ts in enumerate(timestamps):
+        frame_path = f"out/qa_frame_{i}.jpg"
+        subprocess.run(
+            ["ffmpeg", "-y", "-ss", f"{ts:.2f}", "-i", video_path, "-vframes", "1", "-q:v", "4", frame_path],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        if os.path.exists(frame_path):
+            images.append(Image.open(frame_path))
+
+    if not images:
+        return "Visual QA skipped (could not extract frames)."
+
+    try:
+        client = genai.Client(api_key=gemini_key)
+        prompt = (
+            f"You are a strict YouTube Shorts visual QA reviewer inspecting 3 frames "
+            f"(start, middle, end) from the video '{title}'. In 3 short bullet points, report: "
+            "1) Any caption overlap, clipping, misalignment, or readability issues. "
+            "2) Whether the visuals look too static/plain to stop a scroll. "
+            "3) One specific fix for the next render."
+        )
+        resp = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=[prompt, *images],
+        )
+        critique = resp.text.strip()
+    except Exception as e:
+        critique = f"Visual QA failed: {e}"
+
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    with open("brain/visual_qa_log.md", "a", encoding="utf-8") as f:
+        f.write(f"\n## Visual QA: {title} ({now})\n{critique}\n")
+    return critique
+
+
 def upload_to_youtube(creds: Credentials, video_path: str, script: dict) -> str:
     yt = build("youtube", "v3", credentials=creds)
     body = {
@@ -398,9 +436,10 @@ def main():
         learnings = load_text("brain/learnings.md")
         rules = load_text("brain/monetization_rules.md")
         daily_knowledge = load_text("brain/daily_knowledge.md")
+        visual_qa = load_text("brain/visual_qa_log.md", limit=1500)
         style = load_json("brain/visual_style.json", {})
 
-        script = generate_script(history, learnings, rules, daily_knowledge)
+        script = generate_script(history, learnings, rules, daily_knowledge, visual_qa)
         scenes = script.get("scenes", [])
         if len(scenes) < 4:
             scenes = [
@@ -418,6 +457,7 @@ def main():
         asyncio.run(make_voiceover(script["narration"], voice, mp3_path, srt_path))
         duration = get_audio_duration(mp3_path)
         render_multi_scene_video(scenes, mp3_path, srt_path, out_mp4, duration)
+        qa_notes = inspect_rendered_video(out_mp4, duration, script["title"])
 
         video_id = upload_to_youtube(creds, out_mp4, script)
         now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
@@ -444,6 +484,7 @@ def main():
                 f"- **Self-Learning Note:** {script.get('learning_note', '')}\n"
             )
 
+        safe_qa = qa_notes.replace("<", "&lt;").replace(">", "&gt;")[:900]
         msg = (
             "<b>AutoBrain v3 Published!</b>\n\n"
             f"<b>Channel:</b> {ch['title']} ({ch['subs']} subs | {ch['views']} views)\n"
@@ -451,7 +492,7 @@ def main():
             f"<b>Scenes:</b> {len(scenes)} animated cards | <b>Voice:</b> {voice}\n"
             f"<b>Duration:</b> {duration:.1f}s\n"
             f"<b>Link:</b> https://youtube.com/shorts/{video_id}\n\n"
-            f"<i>Learning:</i> {script.get('learning_note', '')}"
+            f"<b>Visual QA Critique:</b>\n{safe_qa}"
         )
         send_telegram(msg)
         print("AutoBrain v3 completed:", video_id)
@@ -462,3 +503,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    
