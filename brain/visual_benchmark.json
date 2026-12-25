@@ -1,15 +1,11 @@
 {
   "target_score": 8,
-  "criteria": [
-    "Hook Frame (0-2): Must stop a scroll in under 1 second with bold focal hierarchy—never a plain text wall.",
-    "Visual Variety (0-2): Start, middle, and end frames must look structurally distinct, not the same recycled rectangle.",
-    "Mute Comprehension (0-2): A viewer watching with sound off must still grasp the progression visually (charts, bars, rings, steps).",
-    "Clean Layout (0-2): Zero clipped text, zero duplicate captions, and clear safe margins away from YouTube Shorts UI.",
-    "Competitor Parity (0-2): Honest comparison—would this frame hold up next to top faceless psychology/science Shorts?"
+  "strict_baseline_rule": "Videos relying on static colored backgrounds, repetitive cards, or dots score a 1-2/10 because they fail to trigger active visual processing, causing immediate thumb-swipes.",
+  "top_performing_traits": [
+    "Hyper-kinetic text kinetic typography with variable scale and weight shifting every 0.5 seconds",
+    "High-contrast, context-matched B-roll and cinemagraph loops filling 100% of the frame underneath masked elements",
+    "Dynamic object tracking and punch-in zooms synchronized to audio bass drops and accent words"
   ],
-  "reference_traits": [
-    "High contrast focal element in the center 60% of the 9:16 frame",
-    "Visible visual state change every 3 to 5 seconds",
-    "Minimal text per frame so the eye reads it in under 1.5 seconds"
-  ]
+  "recommended_renderer_shift": "Transition to programmatic FFmpeg pipelines utilizing multi-layer video stream blending with dynamic scaling filters, animated text overlays via ASS subtitles, and automated background B-roll rotation.",
+  "updated_at": "2026-12-25 21:26 UTC"
 }
