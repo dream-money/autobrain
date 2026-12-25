@@ -222,6 +222,43 @@ def gather_live_web_results(queries: list[str]) -> str:
     return "\n".join(notes) if notes else "No live search snippets returned."
 
 
+def update_visual_benchmark(web_snippets: str, current_qa: str):
+    """Let the research loop autonomously create and tighten its own visual benchmark."""
+    prompt = f"""You are the autonomous art director and QA strategist for a faceless YouTube Shorts channel.
+You have NO restrictions on niche or visual style—your only goal is to beat top-performing Shorts and reach high retention/earnings.
+
+Current web research snippets:
+{web_snippets[:2200]}
+
+Recent self-critiques of our rendered videos:
+{current_qa[:1200]}
+
+Using logical reasoning, compare what top-performing faceless Shorts do visually against our own recent outputs.
+A video that only has a good voiceover over static colored backgrounds, dots, or repeated cards MUST be scored 1/10 to 2/10.
+
+Return ONLY valid JSON:
+{{
+  "target_score": 8,
+  "strict_baseline_rule": "One harsh sentence stating why static cards/slides get 1-2/10.",
+  "top_performing_traits": [
+    "Specific visual trait top Shorts use right now",
+    "Another concrete trait",
+    "Another concrete trait"
+  ],
+  "recommended_renderer_shift": "What free CPU-friendly engine or visual technique we should move toward next"
+}}"""
+    try:
+        raw = call_llm(prompt)
+        cleaned = raw.strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip()
+        start, end = cleaned.find("{"), cleaned.rfind("}")
+        if start != -1 and end != -1:
+            data = json.loads(cleaned[start : end + 1])
+            data["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+            save_json("brain/visual_benchmark.json", data)
+    except Exception as e:
+        print(f"Benchmark update skipped: {e}")
+
+
 def run_open_research() -> tuple[str, str]:
     history = load_json("brain/history.json", [])
     learnings = load_text("brain/learnings.md")
@@ -260,6 +297,9 @@ Return ONLY 4 plain lines (one search query per line, no bullets or numbers)."""
         if line.strip()
     ][:4]
     web_snippets = gather_live_web_results(queries)
+
+    # Autonomously update brain/visual_benchmark.json
+    update_visual_benchmark(web_snippets, visual_qa)
 
     synth_prompt = f"""Today is {today}. Mode: {mode} (Streak: {state['streak']}/{STREAK_GOAL}).
 Synthesize a concise, actionable Markdown briefing for the "Dream ideal" YouTube Shorts repo (dream-money/autobrain).
@@ -311,3 +351,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    
