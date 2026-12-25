@@ -2,7 +2,7 @@ name: AutoBrain Research Loop
 
 on:
   schedule:
-    - cron: "0 5 * * *" # Runs daily at 10:30 AM IST
+    - cron: "0 */3 * * *" # Runs every 3 hours (8x daily)
   workflow_dispatch:
 
 permissions:
@@ -22,12 +22,15 @@ jobs:
           python-version: "3.11"
 
       - name: Install dependencies
-        run: pip install google-genai groq ddgs requests
+        run: pip install google-genai groq ddgs requests google-api-python-client google-auth
 
       - name: Run AutoBrain open-ended research
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python research_brain.py
@@ -37,6 +40,6 @@ jobs:
           git config user.name "AutoBrain Research Bot"
           git config user.email "autobrain@users.noreply.github.com"
           git add brain/
-          git diff --staged --quiet || git commit -m "chore(brain): add daily autonomous research"
+          git diff --staged --quiet || git commit -m "chore(brain): 3h autonomous research update"
           git push
           
