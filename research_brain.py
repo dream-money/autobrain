@@ -1,6 +1,6 @@
 import json
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import requests
 from ddgs import DDGS
@@ -15,6 +15,7 @@ os.makedirs("brain", exist_ok=True)
 SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.readonly",
+    "https://www.googleapis.com/auth/yt-analytics.readonly",
     "https://www.googleapis.com/auth/gmail.readonly",
     "https://www.googleapis.com/auth/drive.file",
 ]
@@ -73,11 +74,43 @@ def get_google_creds():
     return creds
 
 
+def fetch_analytics_metrics(creds, video_id: str) -> dict:
+    try:
+        yta = build("youtubeAnalytics", "v2", credentials=creds)
+        end_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        start_date = (datetime.now(timezone.utc) - timedelta(days=90)).strftime("%Y-%m-%d")
+        res = (
+            yta.reports()
+            .query(
+                ids="channel==MINE",
+                startDate=start_date,
+                endDate=end_date,
+                metrics="views,engagedViews,averageViewPercentage,averageViewDuration",
+                filters=f"video=={video_id}",
+            )
+            .execute()
+        )
+        rows = res.get("rows", [])
+        if not rows:
+            return {}
+        views, engaged, avg_pct, avg_dur = rows[0]
+        stayed_proxy = (float(engaged) / float(views) * 100.0) if views and float(views) > 0 else 0.0
+        return {
+            "analytics_views": int(views),
+            "engaged_views": int(engaged),
+            "stayed_to_watch": round(stayed_proxy, 1),
+            "retention": round(float(avg_pct), 1),
+            "avg_view_duration": round(float(avg_dur), 1),
+        }
+    except Exception as e:
+        print(f"Analytics API skipped for {video_id}: {e}")
+        return {}
+
+
 def fetch_uploaded_feedback(history: list) -> tuple[str, dict]:
-    """Pull live views, likes, comments from recent uploads and evaluate streak."""
     state = load_json(
         "brain/performance_state.json",
-        {"mode": "SPRINT_IMPROVE", "streak": 0, "videos_checked": []},
+        {"mode": "SPRINT_IMPROVE", "streak": 0},
     )
     recent_ids = [h["video_id"] for h in history[-5:] if h.get("video_id")]
     if not recent_ids:
@@ -88,12 +121,11 @@ def fetch_uploaded_feedback(history: list) -> tuple[str, dict]:
         return "Google creds unavailable; skipping YouTube feedback.", state
 
     yt = build("youtube", "v3", credentials=creds)
-    resp = yt.videos().list(
-        part="snippet,statistics", id=",".join(recent_ids)
-    ).execute()
+    resp = yt.videos().list(part="snippet,statistics", id=",".join(recent_ids)).execute()
 
+    by_id = {h["video_id"]: h for h in history if h.get("video_id")}
     lines = []
-    streak = 0
+
     for item in resp.get("items", []):
         vid = item["id"]
         title = item["snippet"]["title"]
@@ -103,7 +135,14 @@ def fetch_uploaded_feedback(history: list) -> tuple[str, dict]:
         comments_cnt = int(stats.get("commentCount", 0))
         like_rate = (likes / views * 100) if views > 0 else 0.0
 
-        # Fetch up to 3 top comments to read audience reaction
+        analytics = fetch_analytics_metrics(creds, vid)
+        if analytics and vid in by_id:
+            by_id[vid].update(analytics)
+
+        ret_str = f"{analytics['retention']}%" if analytics.get("retention") is not None else "pending"
+        stayed_str = f"{analytics['stayed_to_watch']}%" if analytics.get("stayed_to_watch") is not None else "pending"
+        dur_str = f"{analytics['avg_view_duration']}s" if analytics.get("avg_view_duration") is not None else "n/a"
+
         sample_comments = []
         try:
             c_res = yt.commentThreads().list(
@@ -116,29 +155,24 @@ def fetch_uploaded_feedback(history: list) -> tuple[str, dict]:
             pass
 
         lines.append(
-            f"- {title} ({vid}): {views} views | {likes} likes ({like_rate:.1f}%) | {comments_cnt} comments"
+            f"- {title} ({vid}): {views} views | {likes} likes ({like_rate:.1f}%) | "
+            f"{comments_cnt} comments | Stayed (proxy): {stayed_str} | Retention: {ret_str} (avg {dur_str})"
         )
         if sample_comments:
             lines.append("  Audience reactions: " + " || ".join(sample_comments))
 
-    # Check if user/analytics logged stayed_to_watch & retention in history.json
-    recent_5 = history[-STREAK_GOAL:]
-    if len(recent_5) == STREAK_GOAL and all(
-        float(v.get("stayed_to_watch", 0)) >= TARGET_STAYED
-        and float(v.get("retention", 0)) >= TARGET_RETENTION
-        for v in recent_5
-    ):
-        state["mode"] = "STEADY_SCALE"
-        state["streak"] = STREAK_GOAL
-    else:
-        state["mode"] = "SPRINT_IMPROVE"
-        state["streak"] = sum(
-            1
-            for v in recent_5
-            if float(v.get("stayed_to_watch", 0)) >= TARGET_STAYED
-            and float(v.get("retention", 0)) >= TARGET_RETENTION
-        )
+    save_json("brain/history.json", history)
 
+    recent_5 = history[-STREAK_GOAL:]
+    passed_count = sum(
+        1
+        for v in recent_5
+        if float(v.get("stayed_to_watch", 0)) >= TARGET_STAYED
+        and float(v.get("retention", 0)) >= TARGET_RETENTION
+    )
+
+    state["mode"] = "STEADY_SCALE" if (len(recent_5) == STREAK_GOAL and passed_count == STREAK_GOAL) else "SPRINT_IMPROVE"
+    state["streak"] = passed_count
     state["last_checked"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     save_json("brain/performance_state.json", state)
     return "\n".join(lines), state
@@ -191,6 +225,7 @@ def gather_live_web_results(queries: list[str]) -> str:
 def run_open_research() -> tuple[str, str]:
     history = load_json("brain/history.json", [])
     learnings = load_text("brain/learnings.md")
+    visual_qa = load_text("brain/visual_qa_log.md", limit=1800)
     yt_feedback, state = fetch_uploaded_feedback(history)
     mode = state["mode"]
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -206,8 +241,11 @@ def run_open_research() -> tuple[str, str]:
     q_prompt = f"""Today is {today}. Mode: {mode}.
 {goal_text}
 
-Recent channel uploads & audience reaction:
+Recent channel uploads, Analytics retention & audience reaction:
 {yt_feedback}
+
+Recent Visual QA critiques of our rendered frames:
+{visual_qa}
 
 Existing learnings:
 {learnings[:800]}
@@ -226,15 +264,18 @@ Return ONLY 4 plain lines (one search query per line, no bullets or numbers)."""
     synth_prompt = f"""Today is {today}. Mode: {mode} (Streak: {state['streak']}/{STREAK_GOAL}).
 Synthesize a concise, actionable Markdown briefing for the "Dream ideal" YouTube Shorts repo (dream-money/autobrain).
 
-RECENT CHANNEL PERFORMANCE & AUDIENCE COMMENTS:
+RECENT CHANNEL PERFORMANCE, ANALYTICS RETENTION & AUDIENCE COMMENTS:
 {yt_feedback}
+
+VISUAL QA CRITIQUE OF OUR OWN RENDERED VIDEOS:
+{visual_qa}
 
 LIVE WEB RESULTS:
 {web_snippets}
 
 Use these exact sections:
-### 1. Channel Reaction & Performance Diagnosis
-(2-3 bullets analyzing what our uploaded videos & comments indicate)
+### 1. Channel Reaction & Retention Diagnosis
+(2-3 bullets analyzing what our uploaded videos, visual QA critiques, retention %, and comments indicate)
 ### 2. New Discoveries & Earning Methods
 (3-5 crisp bullets from the live search results)
 ### 3. Next Upgrades for AutoBrain
@@ -261,9 +302,7 @@ def main():
         report, mode = run_open_research()
         save_knowledge(report, mode)
         preview = report.replace("<", "&lt;").replace(">", "&gt;")
-        send_telegram(
-            f"<b>AutoBrain 3h Research ({mode})</b>\n\n{preview[:3500]}"
-        )
+        send_telegram(f"<b>AutoBrain 3h Research ({mode})</b>\n\n{preview[:3500]}")
         print(f"Research completed in {mode} mode.")
     except Exception as e:
         send_telegram(f"<b>AutoBrain Research Error</b>\n<code>{e}</code>")
@@ -272,4 +311,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    
