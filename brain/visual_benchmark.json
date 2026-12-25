@@ -1,0 +1,15 @@
+{
+  "target_score": 8,
+  "criteria": [
+    "Hook Frame (0-2): Must stop a scroll in under 1 second with bold focal hierarchy—never a plain text wall.",
+    "Visual Variety (0-2): Start, middle, and end frames must look structurally distinct, not the same recycled rectangle.",
+    "Mute Comprehension (0-2): A viewer watching with sound off must still grasp the progression visually (charts, bars, rings, steps).",
+    "Clean Layout (0-2): Zero clipped text, zero duplicate captions, and clear safe margins away from YouTube Shorts UI.",
+    "Competitor Parity (0-2): Honest comparison—would this frame hold up next to top faceless psychology/science Shorts?"
+  ],
+  "reference_traits": [
+    "High contrast focal element in the center 60% of the 9:16 frame",
+    "Visible visual state change every 3 to 5 seconds",
+    "Minimal text per frame so the eye reads it in under 1.5 seconds"
+  ]
+}
