@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Videos relying solely on voiceovers with static colored backgrounds, dots, or repeated cards are heavily penalized with a 1/10 to 2/10 score because they fail to combat the immediate swipe-away reflex in the Shorts feed.",
+  "strict_baseline_rule": "Relying on static cards, plain backgrounds, or repeated text layers provides zero visual dopamine and guarantees immediate swipe-aways, strictly capping the video at a 1-2/10.",
   "top_performing_traits": [
-    "Hyper-dynamic kinetic typography synchronized precisely to speech beats to maintain cognitive load",
-    "Continuous, high-contrast visual momentum using fast-pacing B-roll, 3D layer shifts, or abstract motion backgrounds",
-    "Zero redundancy between on-screen text and audio, utilizing clean UI space without clashing auto-captions"
+    "Hyper-kinetic, cinematic AI B-roll or multi-layered stock footage with continuous zoom/pan effects to eliminate dead air.",
+    "Dynamic, kinetic typography that pops word-by-word with high-contrast text styling instead of cluttered, static subtitle blocks.",
+    "Rapid scene transitions and visual pattern interrupts every 1.5 to 2 seconds to reset viewer attention spans."
   ],
-  "recommended_renderer_shift": "Transition completely away from static card layouts to an automated FFmpeg and Python-scripted pipeline utilizing dynamic panning/zooming cinematic B-roll slices and programmatic kinetic text overlays.",
-  "updated_at": "2026-12-26 12:29 UTC"
+  "recommended_renderer_shift": "Transition to a Python-based OpenCV/MoviePy pipeline utilizing programmatic Ken Burns effects on high-res public domain footage, layered with single-line animated word-highlight JSON subtitle tracks.",
+  "updated_at": "2026-12-26 15:22 UTC"
 }
