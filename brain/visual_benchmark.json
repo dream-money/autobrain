@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Videos relying on static colored backgrounds, repetitive cards, or dots score a 1-2/10 because they fail to trigger active visual processing, causing immediate thumb-swipes.",
+  "strict_baseline_rule": "Static cards, plain background colors, and repetitive text layouts are lazy visual placeholders that destroy viewer retention and instantly earn a 1-to-2 out of 10 score.",
   "top_performing_traits": [
-    "Hyper-kinetic text kinetic typography with variable scale and weight shifting every 0.5 seconds",
-    "High-contrast, context-matched B-roll and cinemagraph loops filling 100% of the frame underneath masked elements",
-    "Dynamic object tracking and punch-in zooms synchronized to audio bass drops and accent words"
+    "Constant micro-motion backgrounds like high-contrast cinematic B-roll or dynamic particle loops to prevent optical fatigue",
+    "Aggressive pattern interrupts every 1.5 to 2.5 seconds using scale shifts, angle snaps, or graphic overlays",
+    "Clean, single-source typography with zero duplicate caption clutter at the top of the frame"
   ],
-  "recommended_renderer_shift": "Transition to programmatic FFmpeg pipelines utilizing multi-layer video stream blending with dynamic scaling filters, animated text overlays via ASS subtitles, and automated background B-roll rotation.",
-  "updated_at": "2026-12-25 21:26 UTC"
+  "recommended_renderer_shift": "Transition away from static CSS/HTML card rendering to a localized Python-driven FFmpeg pipeline utilizing dynamic Ken Burns zooms on royalty-free kinetic B-roll and hard-cut kinetic text layers.",
+  "updated_at": "2026-12-26 00:32 UTC"
 }
