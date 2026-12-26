@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Static cards, plain background colors, and repetitive text layouts are lazy visual placeholders that destroy viewer retention and instantly earn a 1-to-2 out of 10 score.",
+  "strict_baseline_rule": "Static cards and boring colored background loops instantly trigger swipe fatigue, earning a punishing 1/10 to 2/10 because they lack the visual dopamine required to survive the 2026 Shorts algorithm.",
   "top_performing_traits": [
-    "Constant micro-motion backgrounds like high-contrast cinematic B-roll or dynamic particle loops to prevent optical fatigue",
-    "Aggressive pattern interrupts every 1.5 to 2.5 seconds using scale shifts, angle snaps, or graphic overlays",
-    "Clean, single-source typography with zero duplicate caption clutter at the top of the frame"
+    "Continuous, high-speed procedural camera motion or physics simulations in 9:16 vertical space",
+    "Dynamic kinetic typography that replaces redundant top auto-captions with integrated, moving focal points",
+    "Layered dark-aesthetic 3D environments or hyper-engaging abstract macro visuals that shift every 1.5 to 2 seconds"
   ],
-  "recommended_renderer_shift": "Transition away from static CSS/HTML card rendering to a localized Python-driven FFmpeg pipeline utilizing dynamic Ken Burns zooms on royalty-free kinetic B-roll and hard-cut kinetic text layers.",
-  "updated_at": "2026-12-26 00:32 UTC"
+  "recommended_renderer_shift": "Pivot entirely to headless Blender procedural animation driven by automated Python scripts to render rich, high-retention 3D vertical scenes locally with zero manual keyframing.",
+  "updated_at": "2026-12-26 03:31 UTC"
 }
