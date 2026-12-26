@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Static slides or repeated text cards with a voiceover are fundamentally unengaging motion-dead zones that destroy Average View Duration and warrant an immediate 1/10 or 2/10 failing grade.",
+  "strict_baseline_rule": "Videos relying solely on voiceovers with static colored backgrounds, dots, or repeated cards are heavily penalized with a 1/10 to 2/10 score because they fail to combat the immediate swipe-away reflex in the Shorts feed.",
   "top_performing_traits": [
-    "Relentless visual pacing with sub-second camera cuts, scale pulses, and constant micro-movement to prevent viewer fatigue.",
-    "Zero text redundancy, using clean, high-contrast kinetic typography that matches the exact cadence of the voiceover without overlapping clutter.",
-    "Immersive procedural background motion (such as abstract 3D geometry or fluid simulation loops) that occupies the entire vertical frame instead of static cards."
+    "Hyper-dynamic kinetic typography synchronized precisely to speech beats to maintain cognitive load",
+    "Continuous, high-contrast visual momentum using fast-pacing B-roll, 3D layer shifts, or abstract motion backgrounds",
+    "Zero redundancy between on-screen text and audio, utilizing clean UI space without clashing auto-captions"
   ],
-  "recommended_renderer_shift": "Pivot entirely to programmatic Python-driven rendering using Manim for mathematical 2D animations and headless Blender scripts for procedural 3D motion graphics to eliminate static layouts forever.",
-  "updated_at": "2026-12-26 09:26 UTC"
+  "recommended_renderer_shift": "Transition completely away from static card layouts to an automated FFmpeg and Python-scripted pipeline utilizing dynamic panning/zooming cinematic B-roll slices and programmatic kinetic text overlays.",
+  "updated_at": "2026-12-26 12:29 UTC"
 }
