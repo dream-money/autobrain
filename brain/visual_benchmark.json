@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Relying on static cards, plain backgrounds, or repeated text layers provides zero visual dopamine and guarantees immediate swipe-aways, strictly capping the video at a 1-2/10.",
+  "strict_baseline_rule": "Videos relying on static cards, flat colored backgrounds, or repeated layout loops are lazy garbage that trigger instant swiping and will always score a pathetic 1/10 to 2/10.",
   "top_performing_traits": [
-    "Hyper-kinetic, cinematic AI B-roll or multi-layered stock footage with continuous zoom/pan effects to eliminate dead air.",
-    "Dynamic, kinetic typography that pops word-by-word with high-contrast text styling instead of cluttered, static subtitle blocks.",
-    "Rapid scene transitions and visual pattern interrupts every 1.5 to 2 seconds to reset viewer attention spans."
+    "Hyper-kinetic 3D motion graphics and depth parallax that shift every 1.5 seconds to reset viewer attention spans.",
+    "Zero redundant native auto-captions, utilizing instead custom kinetic typography locked dynamically to the focal point of the B-roll.",
+    "Immersive, high-contrast atmospheric backgrounds (such as procedural fluid simulations or AI-generated cinematic environments) moving constantly behind the main subjects."
   ],
-  "recommended_renderer_shift": "Transition to a Python-based OpenCV/MoviePy pipeline utilizing programmatic Ken Burns effects on high-res public domain footage, layered with single-line animated word-highlight JSON subtitle tracks.",
-  "updated_at": "2026-12-26 15:22 UTC"
+  "recommended_renderer_shift": "Transition away from static HTML/CSS card overlays to lightweight headless Remotion or Python-driven Manim/OpenCV pipelines rendering hardware-accelerated 60fps dynamic motion components.",
+  "updated_at": "2026-12-26 18:25 UTC"
 }
