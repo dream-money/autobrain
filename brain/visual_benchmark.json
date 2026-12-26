@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Static cards and boring colored background loops instantly trigger swipe fatigue, earning a punishing 1/10 to 2/10 because they lack the visual dopamine required to survive the 2026 Shorts algorithm.",
+  "strict_baseline_rule": "Static cards, plain background colors, and repetitive text slides create zero visual momentum, resulting in an immediate swipe and a failing 1-2/10 retention score.",
   "top_performing_traits": [
-    "Continuous, high-speed procedural camera motion or physics simulations in 9:16 vertical space",
-    "Dynamic kinetic typography that replaces redundant top auto-captions with integrated, moving focal points",
-    "Layered dark-aesthetic 3D environments or hyper-engaging abstract macro visuals that shift every 1.5 to 2 seconds"
+    "Hyper-dynamic text kinetic typography that pops word-by-word with high-contrast color scaling",
+    "Continuous sub-second background cycling using high-motion cinematic B-roll or generative abstract fluid loops",
+    "Layered foreground elements with depth-of-field masking that break the flat 2D plane and prevent visual fatigue"
   ],
-  "recommended_renderer_shift": "Pivot entirely to headless Blender procedural animation driven by automated Python scripts to render rich, high-retention 3D vertical scenes locally with zero manual keyframing.",
-  "updated_at": "2026-12-26 03:31 UTC"
+  "recommended_renderer_shift": "Shift away from static card layouts toward an FFmpeg-driven programmatic pipeline utilizing pre-rendered animated WebM motion overlays and localized ASS subtitle styling for precise, flicker-free kinetic text positioning.",
+  "updated_at": "2026-12-26 06:31 UTC"
 }
