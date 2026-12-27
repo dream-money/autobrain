@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Videos relying on static cards, plain background colors, or repeated templates over simple voiceovers fail instantly because they trigger the viewer's 'dopamine debt trap' and cause immediate swipe-away behavior, earning a strict 1/10 to 2/10.",
+  "strict_baseline_rule": "Static cards and colored background slides get a 1-2/10 because they fail the 2026 algorithmic standard for micro-movement, triggering instant swipe-away behavior on phone screens.",
   "top_performing_traits": [
-    "Relentless visual micro-pacing with object or scene changes every 0.8 to 1.5 seconds to exploit the information gap and reset attention spans.",
-    "Zero redundancy between text overlays and audio—captions serve as dynamic, kinetic punchlines rather than duplicate subtitles.",
-    "Immersive procedural motion graphics, 3D math curves, or high-contrast procedural simulations that provide continuous visual eye-candy without dead frames."
+    "Relentless visual sub-frame pacing with cinematic B-roll or dynamic 3D-style assets changing every 1.5 to 2 seconds",
+    "Single-layer typography hierarchy featuring high-contrast kinetic pop-up words rather than clashing duplicate captions",
+    "Subtle environmental camera motion (slow zoom/pan) applied to every background layer to prevent optical fatigue"
   ],
-  "recommended_renderer_shift": "Pivot fully to programmatic 3D motion graphics and math animations using the Python Manim engine combined with dynamic spatial layouts, completely eliminating static card templates and native platform auto-captions.",
-  "updated_at": "2026-12-27 06:33 UTC"
+  "recommended_renderer_shift": "Transition away from static multi-card overlays to a programmatic FFmpeg/Python rendering pipeline utilizing layered WebP sequences and hardware-accelerated pan-zoom filters for continuous motion.",
+  "updated_at": "2026-12-27 12:28 UTC"
 }
