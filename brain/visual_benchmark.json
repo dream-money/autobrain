@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Static cards and boring background slides are algorithm poison that will instantly trigger the 1-2/10 retention penalty and cause immediate swipes.",
+  "strict_baseline_rule": "A video relying on static colored cards, basic shapes, or repeated slides with only a voiceover is an instant 1/10 trash-tier output that triggers the scroll reflex.",
   "top_performing_traits": [
-    "Hyper-kinetic kinetic typography with single-word or short-phrase color pops synchronized perfectly to speech",
-    "Dynamic, high-contrast B-roll and atmospheric background footage changing every 1.5 to 2.5 seconds to reset viewer attention",
-    "Clean, singular caption tracks positioned in the lower-middle safe zone with zero text redundancy or top-banner clutter"
+    "Relentless visual resetting every 1 to 2 seconds via fast-paced kinetic typography, micro-zooms, and dynamic camera moves",
+    "Zero dead air or static frames, maintaining continuous subtle background motion, high-contrast framing, and seamless transitions",
+    "Clean, singular text hierarchies that completely eliminate redundant auto-captions and visual clutter"
   ],
-  "recommended_renderer_shift": "Shift from static card rendering to an FFmpeg-driven programmatic pipeline utilizing animated background loops, Ken Burns pan-and-zoom image effects, and strictly managed single-layer text overlays.",
-  "updated_at": "2026-12-27 18:25 UTC"
+  "recommended_renderer_shift": "Pivot fully to programmatic Python-driven rendering via Manim Community edition combined with heavily-scripted FFmpeg image-processing pipelines to generate high-density mathematical, structural, and conceptual motion graphics natively on the CPU.",
+  "updated_at": "2026-12-27 21:23 UTC"
 }

@@ -6,9 +6,9 @@
     "voice": "en-US-AvaMultilingualNeural",
     "duration": 33.7,
     "learning_note": "Tapping into the psychological itch of unfinished tasks creates an immediate cognitive loop that forces the viewer to watch till the end for the resolution.",
-    "analytics_views": 10,
+    "analytics_views": 11,
     "engaged_views": 5,
-    "stayed_to_watch": 50.0,
+    "stayed_to_watch": 45.5,
     "retention": 31.6,
     "avg_view_duration": 10.0
   },
@@ -20,10 +20,10 @@
     "scenes": 6,
     "duration": 29.8,
     "learning_note": "Using a financial analogy for brain chemistry provides an immediate mental model that anchors viewer curiosity past the critical 3-second mark.",
-    "analytics_views": 0,
-    "engaged_views": 0,
-    "stayed_to_watch": 0.0,
-    "retention": 0.0,
-    "avg_view_duration": 0.0
+    "analytics_views": 20,
+    "engaged_views": 9,
+    "stayed_to_watch": 45.0,
+    "retention": 65.9,
+    "avg_view_duration": 19.0
   }
 ]
