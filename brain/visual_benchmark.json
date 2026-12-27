@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Static cards, plain text slides, and repeated colored backgrounds without aggressive 3D motion or procedural spatial rendering are an automatic 1/10 to 2/10 failure that guarantees immediate user swiping.",
+  "strict_baseline_rule": "Videos relying on static backgrounds, repeated text cards, or passive visual loops fail completely because they trigger immediate swipe behavior in a high-velocity feed, earning an automatic 1-2/10.",
   "top_performing_traits": [
-    "Non-stop hyper-kinetic 3D spatial camera movement and procedural geometry shifting every 1.5 to 2 seconds",
-    "Zero overlapping text clutter: single-line kinetic punch-words replacing auto-captions entirely",
-    "Deep contrasting, high-saturation color palettes with dramatic lighting and constant background particle or fluid physics motion"
+    "Relentless visual resetting every 1.5 to 2.5 seconds using hyper-relevant B-roll, kinetic typography, or scale-punch zooms to eliminate cognitive boredom.",
+    "Exploiting 'cognitive incompletion' and information gaps by synchronizing rapid visual transitions with psychological open-loop hooks.",
+    "Zero redundancy between audio, top auto-captions, and central cards; every on-screen text element serves a distinct visual or narrative purpose."
   ],
-  "recommended_renderer_shift": "Shift fully to Blender Python (bpy) automated procedural 3D animation scripts combined with headless FFmpeg rendering to mass-produce high-retention, blocky 3D physics and macro-world visual loops.",
-  "updated_at": "2026-12-27 00:29 UTC"
+  "recommended_renderer_shift": "Transition away from static multi-frame cards to a programmatic FFmpeg pipeline leveraging dynamic zoom-pan (Ken Burns effect) on archival imagery, fast text-mask overlays, and local sub-clip asset rotation.",
+  "updated_at": "2026-12-27 03:39 UTC"
 }
