@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Static cards and colored background slides get a 1-2/10 because they fail the 2026 algorithmic standard for micro-movement, triggering instant swipe-away behavior on phone screens.",
+  "strict_baseline_rule": "Static cards and boring background slides are algorithm poison that will instantly trigger the 1-2/10 retention penalty and cause immediate swipes.",
   "top_performing_traits": [
-    "Relentless visual sub-frame pacing with cinematic B-roll or dynamic 3D-style assets changing every 1.5 to 2 seconds",
-    "Single-layer typography hierarchy featuring high-contrast kinetic pop-up words rather than clashing duplicate captions",
-    "Subtle environmental camera motion (slow zoom/pan) applied to every background layer to prevent optical fatigue"
+    "Hyper-kinetic kinetic typography with single-word or short-phrase color pops synchronized perfectly to speech",
+    "Dynamic, high-contrast B-roll and atmospheric background footage changing every 1.5 to 2.5 seconds to reset viewer attention",
+    "Clean, singular caption tracks positioned in the lower-middle safe zone with zero text redundancy or top-banner clutter"
   ],
-  "recommended_renderer_shift": "Transition away from static multi-card overlays to a programmatic FFmpeg/Python rendering pipeline utilizing layered WebP sequences and hardware-accelerated pan-zoom filters for continuous motion.",
-  "updated_at": "2026-12-27 12:28 UTC"
+  "recommended_renderer_shift": "Shift from static card rendering to an FFmpeg-driven programmatic pipeline utilizing animated background loops, Ken Burns pan-and-zoom image effects, and strictly managed single-layer text overlays.",
+  "updated_at": "2026-12-27 18:25 UTC"
 }
