@@ -223,7 +223,6 @@ def gather_live_web_results(queries: list[str]) -> str:
 
 
 def update_visual_benchmark(web_snippets: str, current_qa: str):
-    """Let the research loop autonomously create and tighten its own visual benchmark."""
     prompt = f"""You are the autonomous art director and QA strategist for a faceless YouTube Shorts channel.
 You have NO restrictions on niche or visual style—your only goal is to beat top-performing Shorts and reach high retention/earnings.
 
@@ -233,7 +232,7 @@ Current web research snippets:
 Recent self-critiques of our rendered videos:
 {current_qa[:1200]}
 
-Using logical reasoning, compare what top-performing faceless Shorts do visually against our own recent outputs.
+Compare what top-performing faceless Shorts do visually against our own recent outputs.
 A video that only has a good voiceover over static colored backgrounds, dots, or repeated cards MUST be scored 1/10 to 2/10.
 
 Return ONLY valid JSON:
@@ -259,7 +258,7 @@ Return ONLY valid JSON:
         print(f"Benchmark update skipped: {e}")
 
 
-def run_open_research() -> tuple[str, str]:
+def run_open_research() -> tuple[str, str, str]:
     history = load_json("brain/history.json", [])
     learnings = load_text("brain/learnings.md")
     visual_qa = load_text("brain/visual_qa_log.md", limit=1800)
@@ -298,7 +297,6 @@ Return ONLY 4 plain lines (one search query per line, no bullets or numbers)."""
     ][:4]
     web_snippets = gather_live_web_results(queries)
 
-    # Autonomously update brain/visual_benchmark.json
     update_visual_benchmark(web_snippets, visual_qa)
 
     synth_prompt = f"""Today is {today}. Mode: {mode} (Streak: {state['streak']}/{STREAK_GOAL}).
@@ -325,7 +323,18 @@ Use these exact sections:
 ### 5. One Core Rule to Lock In
 (1 single sentence)"""
 
-    return call_llm(synth_prompt), mode
+    full_report = call_llm(synth_prompt)
+
+    short_prompt = f"""Convert this report into EXACTLY 4-5 ultra-short bullet points for a busy founder reading Telegram in 5 seconds.
+Format each line starting with "• " and keep each line under 12 words.
+Cover: (1) Latest video status, (2) Top flaw/fix, (3) Best new finding, (4) Top video idea.
+No intro, no headers, no markdown bolding.
+
+REPORT:
+{full_report[:2500]}"""
+
+    short_tg = call_llm(short_prompt)
+    return full_report, short_tg, mode
 
 
 def save_knowledge(report: str, mode: str):
@@ -339,10 +348,10 @@ def save_knowledge(report: str, mode: str):
 
 def main():
     try:
-        report, mode = run_open_research()
-        save_knowledge(report, mode)
-        preview = report.replace("<", "&lt;").replace(">", "&gt;")
-        send_telegram(f"<b>AutoBrain 3h Research ({mode})</b>\n\n{preview[:3500]}")
+        full_report, short_tg, mode = run_open_research()
+        save_knowledge(full_report, mode)
+        preview = short_tg.replace("<", "&lt;").replace(">", "&gt;")
+        send_telegram(f"<b>AutoBrain 3h ({mode})</b>\n{preview[:800]}")
         print(f"Research completed in {mode} mode.")
     except Exception as e:
         send_telegram(f"<b>AutoBrain Research Error</b>\n<code>{e}</code>")
