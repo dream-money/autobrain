@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Videos relying on static backgrounds, repeated text cards, or passive visual loops fail completely because they trigger immediate swipe behavior in a high-velocity feed, earning an automatic 1-2/10.",
+  "strict_baseline_rule": "Videos relying on static cards, plain background colors, or repeated templates over simple voiceovers fail instantly because they trigger the viewer's 'dopamine debt trap' and cause immediate swipe-away behavior, earning a strict 1/10 to 2/10.",
   "top_performing_traits": [
-    "Relentless visual resetting every 1.5 to 2.5 seconds using hyper-relevant B-roll, kinetic typography, or scale-punch zooms to eliminate cognitive boredom.",
-    "Exploiting 'cognitive incompletion' and information gaps by synchronizing rapid visual transitions with psychological open-loop hooks.",
-    "Zero redundancy between audio, top auto-captions, and central cards; every on-screen text element serves a distinct visual or narrative purpose."
+    "Relentless visual micro-pacing with object or scene changes every 0.8 to 1.5 seconds to exploit the information gap and reset attention spans.",
+    "Zero redundancy between text overlays and audio—captions serve as dynamic, kinetic punchlines rather than duplicate subtitles.",
+    "Immersive procedural motion graphics, 3D math curves, or high-contrast procedural simulations that provide continuous visual eye-candy without dead frames."
   ],
-  "recommended_renderer_shift": "Transition away from static multi-frame cards to a programmatic FFmpeg pipeline leveraging dynamic zoom-pan (Ken Burns effect) on archival imagery, fast text-mask overlays, and local sub-clip asset rotation.",
-  "updated_at": "2026-12-27 03:39 UTC"
+  "recommended_renderer_shift": "Pivot fully to programmatic 3D motion graphics and math animations using the Python Manim engine combined with dynamic spatial layouts, completely eliminating static card templates and native platform auto-captions.",
+  "updated_at": "2026-12-27 06:33 UTC"
 }
