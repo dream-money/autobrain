@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "A video relying on static colored cards, basic shapes, or repeating slides over a voiceover instantly triggers swipe fatigue and fails basic algorithmic retention tests, earning a strict 1/10 to 2/10.",
+  "strict_baseline_rule": "Static cards, plain text slides, and repeated colored backgrounds without aggressive 3D motion or procedural spatial rendering are an automatic 1/10 to 2/10 failure that guarantees immediate user swiping.",
   "top_performing_traits": [
-    "Constant micro-movement via kinetic typography that changes scale, color, and weight dynamically word-by-word",
-    "High-contrast, context-shifting cinematic B-roll or hyper-stylized 3D motion backgrounds paired with aggressive dynamic masking",
-    "Zero layout redundancy by completely eliminating native auto-captions and driving all text cues through stylized, custom-animated lower-thirds and pop-up graphics"
+    "Non-stop hyper-kinetic 3D spatial camera movement and procedural geometry shifting every 1.5 to 2 seconds",
+    "Zero overlapping text clutter: single-line kinetic punch-words replacing auto-captions entirely",
+    "Deep contrasting, high-saturation color palettes with dramatic lighting and constant background particle or fluid physics motion"
   ],
-  "recommended_renderer_shift": "Shift from static card templates to a Python-driven programmatic rendering pipeline utilizing FFmpeg combined with Pillow/MoviePy to composite text overlays directly over high-velocity, looping ambient motion graphics and dynamic zoom B-roll.",
-  "updated_at": "2026-12-26 21:22 UTC"
+  "recommended_renderer_shift": "Shift fully to Blender Python (bpy) automated procedural 3D animation scripts combined with headless FFmpeg rendering to mass-produce high-retention, blocky 3D physics and macro-world visual loops.",
+  "updated_at": "2026-12-27 00:29 UTC"
 }
