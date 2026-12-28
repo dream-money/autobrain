@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Static cards and boring slides are immediate swipe-bait that guarantee a 1/10 to 2/10 retention score because they lack the constant visual dopamine and motion required to hold attention on modern Shorts.",
+  "strict_baseline_rule": "A video relying on static cards, colored backgrounds, or repeated slide layouts instantly destroys viewer retention and guarantees a 1-2/10 score.",
   "top_performing_traits": [
-    "High-velocity mixed-media B-roll cycling every 1.5 to 2.5 seconds to wipe out visual fatigue",
-    "Dynamic kinetic typography with staggered word-by-word reveals instead of massive, cluttered, static blocks",
-    "Subtle cinematic depth-of-field, camera panning, and high-contrast color grading over raw footage"
+    "Rapidly changing kinetic text cut up frame-by-frame with punchy color highlights",
+    "High-contrast, context-driven 4K stock B-roll and fast-paced visual metaphors swapped every 1.5 to 2 seconds",
+    "Dynamic layered masking and floating foreground UI elements that create deep perceived Z-space and motion"
   ],
-  "recommended_renderer_shift": "Pivot toward programmatic FFmpeg and PIL-based multi-layer rendering pipelines utilizing local kinetic text animations and fast-cutting, stylized public-domain footage to maximize CPU rendering efficiency without sacrificing motion.",
-  "updated_at": "2026-12-28 18:34 UTC"
+  "recommended_renderer_shift": "Pivot away from single-layout card templates and leverage Python-driven programmatic FFmpeg compositing layered with heavy Ken Burns zooms on dynamic background B-roll and synchronized word-level kinetic text highlights.",
+  "updated_at": "2026-12-28 21:29 UTC"
 }
