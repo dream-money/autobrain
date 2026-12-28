@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Static cards and boring slides are instant swipe bait that fail algorithmic retention checks and deserve a strict 1/10 rating.",
+  "strict_baseline_rule": "A video relying on static cards, flat colored slides, or basic shape loops is an instant 1/10 because modern short-form audiences demand hyper-dynamic, high-velocity visual stimulation to prevent immediate swiping.",
   "top_performing_traits": [
-    "Hyper-kinetic text masking and kinetic typography that syncs word-for-word with punchy audio stems",
-    "High-contrast, context-shifting background B-roll or AI-generated cinematic motion loops every 1.5 to 2 seconds",
-    "Dynamic object tracking and floating UI elements that trick the human eye into continuous engagement"
+    "Ceaseless background motion utilizing high-contrast, atmospheric stock video or parallax 3D renders instead of flat color blocks",
+    "Aggressive, kinetic typography where single words pop in and out of frame in sync with audio beats rather than static multi-word text blocks",
+    "Frequent visual resets and perspective shifts every 1.5 to 2 seconds (e.g., sudden zooms, glitch transitions, or split-screen framing)"
   ],
-  "recommended_renderer_shift": "Shift away from static DOM layouts toward a programmatic Python/MoviePy-FFmpeg pipeline utilizing multi-layered alpha overlays, automated dynamic zoom pan-and-scan, and localized kinetic caption rendering.",
-  "updated_at": "2026-12-28 12:40 UTC"
+  "recommended_renderer_shift": "Shift from static layout engines to a programmatic FFmpeg pipeline utilizing dynamic pan-and-zoom (Ken Burns effect) over randomized cinematic B-roll, layered with multi-track text animations generated via Python-PIL.",
+  "updated_at": "2026-12-28 15:38 UTC"
 }
