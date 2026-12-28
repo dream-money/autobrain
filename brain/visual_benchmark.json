@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "A video relying on static cards, plain backgrounds, or unmoving shapes over a voiceover is an instant failure that deserves a 1/10 to 2/10 because it induces immediate scroll fatigue.",
+  "strict_baseline_rule": "Static cards and boring slides are instant swipe bait that fail algorithmic retention checks and deserve a strict 1/10 rating.",
   "top_performing_traits": [
-    "Non-stop high-velocity B-roll cuts and cinematic archival footage every 1.5 to 2 seconds",
-    "Dynamic kinetic typography with single-word pop-ups tracked to vocal stress rather than static text boxes",
-    "Subtle environmental camera motion (pan/zoom effects) applied to every static asset to simulate high-budget editing"
+    "Hyper-kinetic text masking and kinetic typography that syncs word-for-word with punchy audio stems",
+    "High-contrast, context-shifting background B-roll or AI-generated cinematic motion loops every 1.5 to 2 seconds",
+    "Dynamic object tracking and floating UI elements that trick the human eye into continuous engagement"
   ],
-  "recommended_renderer_shift": "Shift away from static CSS/HTML card layouts entirely and move toward a Python-driven OpenCV/MoviePy or Remotion pipeline utilizing programmatic multi-layered video stitching, dynamic crop-zooms on archival B-roll, and single-word kinetic subtitle arrays.",
-  "updated_at": "2026-12-28 06:57 UTC"
+  "recommended_renderer_shift": "Shift away from static DOM layouts toward a programmatic Python/MoviePy-FFmpeg pipeline utilizing multi-layered alpha overlays, automated dynamic zoom pan-and-scan, and localized kinetic caption rendering.",
+  "updated_at": "2026-12-28 12:40 UTC"
 }
