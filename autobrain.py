@@ -156,8 +156,8 @@ Available programmatic layout types you can mix across the 6 scenes:
 
 Task:
 1. Pick ONE fresh, high-retention topic in psychology, behavioral science, weird science, or hidden everyday mysteries.
-2. Write a 35–48 second conversational narration (~95–120 words) with an instant contradiction hook in the first 2 seconds and a final sentence that loops cleanly into the first line.
-3. Decide your own visual direction: choose `use_subtitles` (false is strongly recommended if headlines already cover the narration, to avoid duplicate/overlapping text!), `bg_style` ("gradient", "grid", "radial", or "bands"), and a distinct `layout`, `bg_top` [R,G,B], `bg_bot` [R,G,B], `accent` [R,G,B], and `metric_value` (0-100, used by progress_ring/split_bars) for EACH of the 6 scenes.
+2. Write a 35-48 second conversational narration (~95-120 words) with an instant contradiction hook in the first 2 seconds and a final sentence that loops cleanly into the first line. Spell out dates/numbers naturally as spoken words.
+3. Decide your own visual direction: choose `use_subtitles` (false is strongly recommended if headlines already cover the narration, to avoid duplicate/overlapping text!), `bg_style` ("gradient", "grid", "radial", or "bands"), and a distinct `layout`, `bg_top` [R,G,B], `bg_bot` [R,G,B], `accent` [R,G,B], and `metric_value` (0-100) for EACH of the 6 scenes.
 
 Return ONLY valid JSON:
 {{
@@ -265,7 +265,6 @@ def draw_background(w: int, h: int, top: tuple, bot: tuple, accent: tuple, bg_st
         for rad, alpha in [(680, 18), (480, 26), (300, 36)]:
             od.ellipse((cx - rad, cy - rad, cx + rad, cy + rad), fill=(accent[0], accent[1], accent[2], alpha))
 
-    # Subtle ambient particles for depth
     rng = random.Random(2026 + idx * 131)
     for _ in range(40):
         px, py = rng.randint(30, w - 30), rng.randint(50, h - 50)
@@ -286,7 +285,6 @@ def render_scene_image(scene: dict, idx: int, total: int, bg_style: str, out_png
     img = draw_background(w, h, top, bot, accent, bg_style, idx)
     draw = ImageDraw.Draw(img)
 
-    # Top progress bar (safe below status bar/Shorts UI)
     margin = 84
     bar_w = w - 2 * margin
     draw.rounded_rectangle((margin, 150, margin + bar_w, 166), radius=8, fill=(55, 65, 88))
@@ -306,7 +304,6 @@ def render_scene_image(scene: dict, idx: int, total: int, bg_style: str, out_png
     font_head = load_font(88 if layout == "kinetic_bold" else 74, bold=True)
     font_sub = load_font(44, bold=False)
 
-    # Layout-specific visual anchor occupying the vertical center cleanly
     if layout == "progress_ring":
         cx, cy, r = w // 2, 760, 210
         draw.ellipse((cx - r, cy - r, cx + r, cy + r), outline=(55, 68, 92), width=32)
@@ -341,23 +338,21 @@ def render_scene_image(scene: dict, idx: int, total: int, bg_style: str, out_png
 
     elif layout == "minimal_quote":
         f_q = load_font(220, bold=True)
-        draw.text((110, 520), "“", font=f_q, fill=accent)
+        draw.text((110, 520), '"', font=f_q, fill=accent)
         draw.line([(120, 730), (w - 120, 730)], fill=accent, width=6)
         head_y = 800
 
-    else:  # kinetic_bold or spotlight_card
+    else:
         draw.rounded_rectangle((84, 620, w - 84, 1280), radius=48, fill=(10, 14, 24), outline=accent, width=5)
         draw.rectangle((w // 2 - 90, 675, w // 2 + 90, 687), fill=accent)
         head_y = 800
 
-    # Pill label
     pb = draw.textbbox((0, 0), label, font=font_pill)
     pw = (pb[2] - pb[0]) + 64
     pill_y = 430 if layout in ("progress_ring", "split_bars", "timeline_steps") else (head_y - 110)
     draw.rounded_rectangle((w // 2 - pw // 2, pill_y, w // 2 + pw // 2, pill_y + 68), radius=34, fill=accent)
     draw.text((w // 2 - (pb[2] - pb[0]) // 2, pill_y + 14), label, font=font_pill, fill=(12, 16, 26))
 
-    # Main headline
     wrapped = textwrap.wrap(headline, width=13 if layout == "kinetic_bold" else 15)
     y_cur = head_y
     for line in wrapped[:3]:
@@ -365,7 +360,6 @@ def render_scene_image(scene: dict, idx: int, total: int, bg_style: str, out_png
         draw.text((w // 2 - (hb[2] - hb[0]) // 2, y_cur), line, font=font_head, fill=(248, 250, 255))
         y_cur += 104 if layout == "kinetic_bold" else 92
 
-    # Subtext
     wrapped_sub = textwrap.wrap(subtext, width=26)
     y_sub = y_cur + 36
     for line in wrapped_sub[:2]:
@@ -425,7 +419,6 @@ def render_multi_scene_video(scenes: list, visual_plan: dict, mp3_path: str, srt
 
 
 def inspect_and_self_correct(video_path: str, duration: float, title: str, visual_plan: dict) -> str:
-    """Inspect rendered frames, log flaws, and update brain/visual_directives.json for the next run."""
     gemini_key = os.environ.get("GEMINI_API_KEY")
     if not gemini_key:
         return "Visual QA skipped (no GEMINI_API_KEY)."
@@ -453,6 +446,7 @@ def inspect_and_self_correct(video_path: str, duration: float, title: str, visua
             "Inspect these 3 frames (start, middle, end). "
             "Return ONLY valid JSON with these keys:\n"
             "{\n"
+            '  "score": 5,\n'
             '  "critique": "2-3 concise sentences listing exact layout, clipping, overlap, empty-space, or monotony flaws",\n'
             '  "use_subtitles": false,\n'
             '  "avoid_next_time": ["specific mistake 1", "specific mistake 2"],\n'
@@ -461,7 +455,8 @@ def inspect_and_self_correct(video_path: str, duration: float, title: str, visua
         )
         resp = client.models.generate_content(model="gemini-2.5-flash", contents=[prompt, *images])
         data = extract_json(resp.text)
-        critique = data.get("critique", resp.text.strip())
+        score = data.get("score", "?")
+        critique = f"Score: {score}/10 — {data.get('critique', resp.text.strip())}"
         save_json("brain/visual_directives.json", data)
     except Exception as e:
         critique = f"Visual QA failed: {e}"
@@ -510,4 +505,8 @@ def main():
         learnings = load_text("brain/learnings.md")
         rules = load_text("brain/monetization_rules.md")
         daily_knowledge = load_text("brain/daily_knowledge.md")
- 
+        visual_qa = load_text("brain/visual_qa_log.md", limit=1800)
+        directives = load_json("brain/visual_directives.json", {"use_subtitles": False, "avoid_next_time": []})
+        style = load_json("brain/visual_style.json", {})
+
+        scrip
