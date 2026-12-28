@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Videos relying on static background cards, dots, or repeated text frames over a voiceover instantly trigger user drop-off and are structurally flawed, earning a brutal 1-2/10 for failing fundamental retention mechanics.",
+  "strict_baseline_rule": "Static cards and repeated slides instantly induce dopamine debt and guarantee a swipe within 2 seconds, earning an unforgiving 1/10 to 2/10 rating.",
   "top_performing_traits": [
-    "Relentless dynamic B-roll and high-speed context switching every 1.5 to 2 seconds to prevent eye fatigue.",
-    "Zero-redundancy text hierarchy utilizing a single, kinetic, punchy word-by-word highlight style instead of cluttered overlapping captions.",
-    "Subtle spatial movement (constant slow zooms, pan effects, and layered depth-of-field overlays) over static assets."
+    "Non-stop sub-shot pacing featuring aggressive B-roll, 3D kinetic text, and dynamic proxy-zooms every 1.5 seconds",
+    "Zero redundancy between audio, top auto-captions, and center text elements to prevent cognitive overload",
+    "Immersive vertical framing utilizing deep depth-of-field layers, particle overlays, and fluid masking"
   ],
-  "recommended_renderer_shift": "Shift away from static card layouts toward a Python-driven OpenCV/MoviePy pipeline utilizing automated dynamic crop-motion, randomized background stock video switching, and crisp word-level ASS subtitle rendering.",
-  "updated_at": "2026-12-28 00:32 UTC"
+  "recommended_renderer_shift": "Transition entirely away from static layout engines to an automated programmatic FFmpeg/Python rendering pipeline layered with fast-cached CSS/HTML motion components and pre-rendered WebM video textures.",
+  "updated_at": "2026-12-28 03:45 UTC"
 }
