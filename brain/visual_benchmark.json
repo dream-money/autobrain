@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "A video relying on static colored cards, basic shapes, or repeated slides with only a voiceover is an instant 1/10 trash-tier output that triggers the scroll reflex.",
+  "strict_baseline_rule": "Videos relying on static background cards, dots, or repeated text frames over a voiceover instantly trigger user drop-off and are structurally flawed, earning a brutal 1-2/10 for failing fundamental retention mechanics.",
   "top_performing_traits": [
-    "Relentless visual resetting every 1 to 2 seconds via fast-paced kinetic typography, micro-zooms, and dynamic camera moves",
-    "Zero dead air or static frames, maintaining continuous subtle background motion, high-contrast framing, and seamless transitions",
-    "Clean, singular text hierarchies that completely eliminate redundant auto-captions and visual clutter"
+    "Relentless dynamic B-roll and high-speed context switching every 1.5 to 2 seconds to prevent eye fatigue.",
+    "Zero-redundancy text hierarchy utilizing a single, kinetic, punchy word-by-word highlight style instead of cluttered overlapping captions.",
+    "Subtle spatial movement (constant slow zooms, pan effects, and layered depth-of-field overlays) over static assets."
   ],
-  "recommended_renderer_shift": "Pivot fully to programmatic Python-driven rendering via Manim Community edition combined with heavily-scripted FFmpeg image-processing pipelines to generate high-density mathematical, structural, and conceptual motion graphics natively on the CPU.",
-  "updated_at": "2026-12-27 21:23 UTC"
+  "recommended_renderer_shift": "Shift away from static card layouts toward a Python-driven OpenCV/MoviePy pipeline utilizing automated dynamic crop-motion, randomized background stock video switching, and crisp word-level ASS subtitle rendering.",
+  "updated_at": "2026-12-28 00:32 UTC"
 }
