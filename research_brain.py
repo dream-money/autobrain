@@ -24,6 +24,13 @@ TARGET_STAYED = 75.0
 TARGET_RETENTION = 80.0
 STREAK_GOAL = 5
 
+GROQ_FALLBACK_MODELS = [
+    "llama-3.1-8b-instant",
+    "meta-llama/llama-4-scout-17b-16e-instruct",
+    "qwen/qwen3-32b",
+    "llama-3.3-70b-versatile",
+]
+
 
 def load_text(path: str, limit: int = 3500) -> str:
     if not os.path.exists(path):
@@ -196,14 +203,21 @@ def call_llm(prompt: str) -> str:
 
     if groq_key:
         client = Groq(api_key=groq_key)
-        resp = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
-            messages=[{"role": "user", "content": prompt}],
-            temperature=0.7,
-        )
-        return resp.choices[0].message.content.strip()
+        last_err = None
+        for model_name in GROQ_FALLBACK_MODELS:
+            try:
+                resp = client.chat.completions.create(
+                    model=model_name,
+                    messages=[{"role": "user", "content": prompt}],
+                    temperature=0.7,
+                )
+                return resp.choices[0].message.content.strip()
+            except Exception as e:
+                last_err = e
+                print(f"Groq model {model_name} failed: {e}")
+        raise RuntimeError(f"All Groq fallback models failed: {last_err}")
 
-    raise RuntimeError("Both Gemini and Groq failed.")
+    raise RuntimeError("Neither Gemini nor Groq succeeded.")
 
 
 def gather_live_web_results(queries: list[str]) -> str:
@@ -360,4 +374,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    
