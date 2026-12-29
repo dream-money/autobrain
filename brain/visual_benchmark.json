@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Static cards and plain background slides suffer immediate swipe-away death because they provide zero visual dopamine, earning an automatic 1-2/10 rating in the current algorithm landscape.",
+  "strict_baseline_rule": "Videos relying on static cards, flat colored backgrounds, or repeated slide layouts suffer from immediate swipe-away rates and deserve a failing 1-2/10 because they fail to trigger the 2026 algorithmic demand for relentless visual novelty.",
   "top_performing_traits": [
-    "High-velocity mixed media B-roll cycling every 1.5 to 2.5 seconds to reset viewer attention spans",
-    "Dynamic single-word or kinetic phrase highlighting that matches vocal inflection without redundant overlay text",
-    "Subtle environmental camera motion (slow zooms, pans, or simulated depth parallax) layered over flat assets"
+    "Hyper-kinetic custom GPU shaders and Three.js procedural particle morphing that shift every 1.5 seconds to reset attention.",
+    "Zero redundant native auto-captions, relying instead on high-contrast, kinetic typography embedded directly within the dynamic focal points.",
+    "Asymmetric, multi-layered depth composition utilizing foreground/background parallax instead of flat centered elements."
   ],
-  "recommended_renderer_shift": "Transition away from static HTML/CSS card templates to an automated Python-based FFmpeg and Pillow rendering pipeline utilizing cached modular asset chunks and lightweight ken-burns motion pan effects.",
-  "updated_at": "2026-12-29 12:40 UTC"
+  "recommended_renderer_shift": "Pivot immediately to Three.js and lightweight GLSL fragment shaders rendered via headless WebGL/Puppeteer to generate high-FPS, GPU-accelerated abstract motion graphics and procedural 3D environments without heavy CPU bloat.",
+  "updated_at": "2026-12-29 15:38 UTC"
 }
