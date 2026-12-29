@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "A video relying on static cards, colored backgrounds, or repeated slide layouts instantly destroys viewer retention and guarantees a 1-2/10 score.",
+  "strict_baseline_rule": "Static cards and boring colored background slides get a 1-2/10 because they cause immediate cognitive fatigue and zero scroll-stopping power, triggering an instant swipe away in the first 0.5 seconds.",
   "top_performing_traits": [
-    "Rapidly changing kinetic text cut up frame-by-frame with punchy color highlights",
-    "High-contrast, context-driven 4K stock B-roll and fast-paced visual metaphors swapped every 1.5 to 2 seconds",
-    "Dynamic layered masking and floating foreground UI elements that create deep perceived Z-space and motion"
+    "High-contrast, kinetic typography that dynamically scales and color-shifts in sync with audio beats rather than static blocks of text",
+    "Continuous sub-visual motion via procedural 3D elements, shifting lighting, or aggressive camera angle shifts every 1.5 seconds",
+    "Zero redundant auto-captions; text acts as a graphical punchline or focal point rather than a verbatim teleprompter overlay"
   ],
-  "recommended_renderer_shift": "Pivot away from single-layout card templates and leverage Python-driven programmatic FFmpeg compositing layered with heavy Ken Burns zooms on dynamic background B-roll and synchronized word-level kinetic text highlights.",
-  "updated_at": "2026-12-28 21:29 UTC"
+  "recommended_renderer_shift": "Shift fully toward Blender Python (bpy) programmatic scene generation to render dynamic 3D kinetic typography, procedural particle flows, and rotating micro-objects locally via free CPU/GPU pipelines.",
+  "updated_at": "2026-12-29 01:00 UTC"
 }
