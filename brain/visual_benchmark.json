@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Videos relying on static cards, flat colored backgrounds, or repeated slide layouts suffer from immediate swipe-away rates and deserve a failing 1-2/10 because they fail to trigger the 2026 algorithmic demand for relentless visual novelty.",
+  "strict_baseline_rule": "Videos featuring static cards, plain background shifts, or repeated text elements without continuous procedural motion or dynamic spatial depth will be ruthlessly scored 1/10 to 2/10 for guaranteed viewer drop-off.",
   "top_performing_traits": [
-    "Hyper-kinetic custom GPU shaders and Three.js procedural particle morphing that shift every 1.5 seconds to reset attention.",
-    "Zero redundant native auto-captions, relying instead on high-contrast, kinetic typography embedded directly within the dynamic focal points.",
-    "Asymmetric, multi-layered depth composition utilizing foreground/background parallax instead of flat centered elements."
+    "Continuous procedural 3D camera movement and geometric transformations (e.g., Manim-style math/physics graphs rendering real-time logic)",
+    "Zero top-of-screen auto-caption clutter; instead utilizing hyper-kinetic, isolated kinetic typography locked directly to the moving focal point",
+    "Layered visual hooks that pair high-contrast psychological paradoxes with simultaneous background particle or node-link motion to completely eliminate visual dead air"
   ],
-  "recommended_renderer_shift": "Pivot immediately to Three.js and lightweight GLSL fragment shaders rendered via headless WebGL/Puppeteer to generate high-FPS, GPU-accelerated abstract motion graphics and procedural 3D environments without heavy CPU bloat.",
-  "updated_at": "2026-12-29 15:38 UTC"
+  "recommended_renderer_shift": "Transition away from static CSS/HTML card layouts entirely and adopt programmatic Python-based Manim Community 3D rendering scripts combined with FFMpeg compositing for ultra-fluid, zero-cost procedural motion graphics.",
+  "updated_at": "2026-12-29 18:36 UTC"
 }
