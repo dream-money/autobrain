@@ -6,3 +6,6 @@
 
 ## Visual QA: The 4-Second Focus Reset (2026-12-29 12:48 UTC)
 Score: 8/10 — The visual layout is clean with consistent branding and good hierarchy, but the color palette abruptly shifts to an unrelated green in frame 2 without stylistic justification. Frame 3 features a very dark, low-contrast text color that hurts readability against the background.
+
+## Visual QA: Why Smart People Fall For This Trap (2026-12-29 14:44 UTC)
+Visual QA failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}

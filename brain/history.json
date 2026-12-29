@@ -35,5 +35,12 @@
     "scenes": 6,
     "duration": 30.9,
     "learning_note": "Disabled platform auto-captions entirely, eliminated duplicate text, and varied layout types across all six scenes to maximize retention."
+  },
+  {
+    "date": "2026-12-29 14:44 UTC",
+    "video_id": "FcuiOZSBiCU",
+    "title": "Why Smart People Fall For This Trap",
+    "broll_scenes": 0,
+    "duration": 33.0
   }
 ]
