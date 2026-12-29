@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Videos featuring static cards, plain backgrounds, or duplicated auto-captions instantly destroy retention and deserve a failing 1/10 to 2/10 score.",
+  "strict_baseline_rule": "Static cards and plain background slides suffer immediate swipe-away death because they provide zero visual dopamine, earning an automatic 1-2/10 rating in the current algorithm landscape.",
   "top_performing_traits": [
-    "Hyper-fast visual cadence with element changes every 1.2 to 1.8 seconds to defeat the swipe-away rate",
-    "Zero redundancy between burnt-in kinetic typography and audio tracks, utilizing clean screen layouts",
-    "Continuous procedural background motion, math-driven data transformations, or dynamic spatial 3D cameras"
+    "High-velocity mixed media B-roll cycling every 1.5 to 2.5 seconds to reset viewer attention spans",
+    "Dynamic single-word or kinetic phrase highlighting that matches vocal inflection without redundant overlay text",
+    "Subtle environmental camera motion (slow zooms, pans, or simulated depth parallax) layered over flat assets"
   ],
-  "recommended_renderer_shift": "Pivot immediately to programmatic Manim 3D Python code combined with FFmpeg pipelines to render high-velocity, mathematically precise motion graphics locally on CPU without relying on static templates.",
-  "updated_at": "2026-12-29 09:42 UTC"
+  "recommended_renderer_shift": "Transition away from static HTML/CSS card templates to an automated Python-based FFmpeg and Pillow rendering pipeline utilizing cached modular asset chunks and lightweight ken-burns motion pan effects.",
+  "updated_at": "2026-12-29 12:40 UTC"
 }
