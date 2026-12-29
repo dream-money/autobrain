@@ -509,4 +509,59 @@ def main():
         directives = load_json("brain/visual_directives.json", {"use_subtitles": False, "avoid_next_time": []})
         style = load_json("brain/visual_style.json", {})
 
-        scrip
+                script = generate_plan_and_script(history, learnings, rules, daily_knowledge, visual_qa, directives)
+        visual_plan = script.get("visual_plan", {"use_subtitles": False, "bg_style": "radial"})
+        scenes = script.get("scenes", [])
+        if len(scenes) < 4:
+            scenes = [
+                {"label": "HOOK", "layout": "kinetic_bold", "headline": script["title"][:26], "subtext": "Look closer."},
+                {"label": "DATA", "layout": "progress_ring", "headline": "THE REAL DROP", "subtext": "Where attention goes.", "metric_value": 78},
+                {"label": "PATTERN", "layout": "split_bars", "headline": "WHY IT REPEATS", "subtext": "Short loops win.", "metric_value": 85},
+                {"label": "SHIFT", "layout": "minimal_quote", "headline": "BREAK THE LOOP", "subtext": "One deliberate pause."},
+            ]
+
+        voice = random.choice(style.get("voice_pool", ["en-US-AndrewMultilingualNeural"]))
+        mp3_path, srt_path, out_mp4 = "out/voice.mp3", "out/subs.srt", "out/short.mp4"
+
+        asyncio.run(make_voiceover(script["narration"], voice, mp3_path, srt_path))
+        duration = get_audio_duration(mp3_path)
+        render_multi_scene_video(scenes, visual_plan, mp3_path, srt_path, out_mp4, duration)
+        qa_notes = inspect_and_self_correct(out_mp4, duration, script["title"], visual_plan)
+
+        video_id = upload_to_youtube(creds, out_mp4, script)
+        now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+
+        history.append(
+            {
+                "date": now,
+                "video_id": video_id,
+                "title": script["title"],
+                "voice": voice,
+                "style_name": visual_plan.get("style_name", "autonomous"),
+                "scenes": len(scenes),
+                "duration": round(duration, 1),
+                "learning_note": script.get("learning_note", ""),
+            }
+        )
+        save_json("brain/history.json", history)
+
+        safe_qa = qa_notes.replace("<", "&lt;").replace(">", "&gt;")[:900]
+        msg = (
+            "<b>AutoBrain v4 Published!</b>\n\n"
+            f"<b>Channel:</b> {ch['title']} ({ch['subs']} subs | {ch['views']} views)\n"
+            f"<b>Title:</b> {script['title']}\n"
+            f"<b>Style:</b> {visual_plan.get('style_name', 'dynamic')} | Subtitles: {visual_plan.get('use_subtitles', False)}\n"
+            f"<b>Voice:</b> {voice} | <b>Duration:</b> {duration:.1f}s\n"
+            f"<b>Link:</b> https://youtube.com/shorts/{video_id}\n\n"
+            f"<b>QA:</b> {safe_qa}"
+        )
+        send_telegram(msg)
+        print("AutoBrain v4 completed:", video_id)
+    except Exception as e:
+        send_telegram(f"<b>AutoBrain v4 Error</b>\n<code>{e}</code>")
+        raise
+
+
+if __name__ == "__main__":
+    main()
+    
