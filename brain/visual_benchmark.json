@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Videos featuring static cards, plain colored backgrounds, or repeated slide layouts instantly trigger the swipe reflex and objectively deserve a 1/10 rating in the 2026 Shorts algorithm.",
+  "strict_baseline_rule": "Videos featuring static cards, plain backgrounds, or duplicated auto-captions instantly destroy retention and deserve a failing 1/10 to 2/10 score.",
   "top_performing_traits": [
-    "Hyper-dynamic kinetic typography with word-by-word micro-animations, scaling, and color pops synced precisely to audio transients",
-    "Continuous sub-visual motion using multi-layered, low-opacity ambient B-roll or generative noise backgrounds that prevent eye fatigue",
-    "Aggressive spatial variety with fast-paced asset reframing, sudden scale shifts, and zero dead frames between cuts"
+    "Hyper-fast visual cadence with element changes every 1.2 to 1.8 seconds to defeat the swipe-away rate",
+    "Zero redundancy between burnt-in kinetic typography and audio tracks, utilizing clean screen layouts",
+    "Continuous procedural background motion, math-driven data transformations, or dynamic spatial 3D cameras"
   ],
-  "recommended_renderer_shift": "Shift from static card overlays to a lightweight programmatic FFmpeg and Pillow/MoviePy pipeline utilizing layered kinetic text arrays, dynamic background zooms, and frame-accurate word-level timestamps.",
-  "updated_at": "2026-12-29 04:54 UTC"
+  "recommended_renderer_shift": "Pivot immediately to programmatic Manim 3D Python code combined with FFmpeg pipelines to render high-velocity, mathematically precise motion graphics locally on CPU without relying on static templates.",
+  "updated_at": "2026-12-29 09:42 UTC"
 }
