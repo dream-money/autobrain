@@ -508,8 +508,7 @@ def main():
         visual_qa = load_text("brain/visual_qa_log.md", limit=1800)
         directives = load_json("brain/visual_directives.json", {"use_subtitles": False, "avoid_next_time": []})
         style = load_json("brain/visual_style.json", {})
-
-                script = generate_plan_and_script(history, learnings, rules, daily_knowledge, visual_qa, directives)
+        script = generate_plan_and_script(history, learnings, rules, daily_knowledge, visual_qa, directives)
         visual_plan = script.get("visual_plan", {"use_subtitles": False, "bg_style": "radial"})
         scenes = script.get("scenes", [])
         if len(scenes) < 4:
