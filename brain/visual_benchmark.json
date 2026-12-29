@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Videos featuring static cards, plain background shifts, or repeated text elements without continuous procedural motion or dynamic spatial depth will be ruthlessly scored 1/10 to 2/10 for guaranteed viewer drop-off.",
+  "strict_baseline_rule": "Static cards, plain background loops, and simple text slides get an automatic 1/10 to 2/10 because modern 2026 audiences swipe away instantly from zero-motion visual debt.",
   "top_performing_traits": [
-    "Continuous procedural 3D camera movement and geometric transformations (e.g., Manim-style math/physics graphs rendering real-time logic)",
-    "Zero top-of-screen auto-caption clutter; instead utilizing hyper-kinetic, isolated kinetic typography locked directly to the moving focal point",
-    "Layered visual hooks that pair high-contrast psychological paradoxes with simultaneous background particle or node-link motion to completely eliminate visual dead air"
+    "High-velocity hyper-kinetic kinetic typography with zero caption duplication",
+    "Continuous procedural background motion or dynamic 3D-styled geometric visual metaphors",
+    "Aggressive pattern interrupts every 1.5 to 2 seconds utilizing scale zooms, lighting shifts, or micro-scene transitions"
   ],
-  "recommended_renderer_shift": "Transition away from static CSS/HTML card layouts entirely and adopt programmatic Python-based Manim Community 3D rendering scripts combined with FFMpeg compositing for ultra-fluid, zero-cost procedural motion graphics.",
-  "updated_at": "2026-12-29 18:36 UTC"
+  "recommended_renderer_shift": "Pivot fully to Manim (Python-based programmatic mathematical and 3D vector animation) combined with local Blender headless CLI automation for zero-cost, infinitely scalable, high-retention motion graphics.",
+  "updated_at": "2026-12-29 21:29 UTC"
 }
