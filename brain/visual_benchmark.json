@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Static cards and boring colored background slides get a 1-2/10 because they cause immediate cognitive fatigue and zero scroll-stopping power, triggering an instant swipe away in the first 0.5 seconds.",
+  "strict_baseline_rule": "Videos featuring static cards, plain colored backgrounds, or repeated slide layouts instantly trigger the swipe reflex and objectively deserve a 1/10 rating in the 2026 Shorts algorithm.",
   "top_performing_traits": [
-    "High-contrast, kinetic typography that dynamically scales and color-shifts in sync with audio beats rather than static blocks of text",
-    "Continuous sub-visual motion via procedural 3D elements, shifting lighting, or aggressive camera angle shifts every 1.5 seconds",
-    "Zero redundant auto-captions; text acts as a graphical punchline or focal point rather than a verbatim teleprompter overlay"
+    "Hyper-dynamic kinetic typography with word-by-word micro-animations, scaling, and color pops synced precisely to audio transients",
+    "Continuous sub-visual motion using multi-layered, low-opacity ambient B-roll or generative noise backgrounds that prevent eye fatigue",
+    "Aggressive spatial variety with fast-paced asset reframing, sudden scale shifts, and zero dead frames between cuts"
   ],
-  "recommended_renderer_shift": "Shift fully toward Blender Python (bpy) programmatic scene generation to render dynamic 3D kinetic typography, procedural particle flows, and rotating micro-objects locally via free CPU/GPU pipelines.",
-  "updated_at": "2026-12-29 01:00 UTC"
+  "recommended_renderer_shift": "Shift from static card overlays to a lightweight programmatic FFmpeg and Pillow/MoviePy pipeline utilizing layered kinetic text arrays, dynamic background zooms, and frame-accurate word-level timestamps.",
+  "updated_at": "2026-12-29 04:54 UTC"
 }
