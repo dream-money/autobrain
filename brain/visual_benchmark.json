@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Static cards, plain color backgrounds, or repeating templates without constant motion and pattern interrupts are amateur garbage that will score an immediate 1/10 to 2/10 and trigger instant swipe-aways.",
+  "strict_baseline_rule": "Static cards, plain background colors, and repeated text slides without high-frequency visual resets trigger immediate swipe-away behavior, earning an automatic 1-2/10 failing score.",
   "top_performing_traits": [
-    "Aggressive 3-second visual pattern interrupts using fast-zooming B-roll and cinematic stock footage instead of static graphics",
-    "Dynamic kinetic typography burned directly into the video frame with zero dependence on YouTube's overlapping auto-generated captions",
-    "Subtle micro-animations, camera panning (Ken Burns effect), and rapid-fire visual layering every 1.5 to 2 seconds to reset viewer attention"
+    "Hyper-kinetic background motion (dynamic 3D ambient loops or high-contrast, context-relevant B-roll) that changes every 1.5 to 2.5 seconds.",
+    "Zero redundant captions; utilizing a single, perfectly timed, word-by-word kinetic text highlight system in the optical center.",
+    "Aggressive pattern interrupts like aggressive zoom punches, glitch effects, or sudden scale shifts synchronized with audio transients."
   ],
-  "recommended_renderer_shift": "Transition away from static HTML/CSS card rendering toward programmatic FFmpeg-driven video composition combined with Python-scripted asset assembly for high-speed, dynamic motion graphics.",
-  "updated_at": "2026-12-30 12:35 UTC"
+  "recommended_renderer_shift": "Shift away from static multi-card rendering toward a Python-driven OpenCV/MoviePy or Remotion pipeline that overlays high-contrast kinetic typography onto dynamic, looping procedural backgrounds and fast-paced sliced archival stock.",
+  "updated_at": "2026-12-30 15:38 UTC"
 }
