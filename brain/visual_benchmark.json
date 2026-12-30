@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Static cards, plain background colors, and repeated text slides without high-frequency visual resets trigger immediate swipe-away behavior, earning an automatic 1-2/10 failing score.",
+  "strict_baseline_rule": "Static cards and boring colored slides score 1/2 because modern audiences instantly swipe away from unmoving visual wallpaper.",
   "top_performing_traits": [
-    "Hyper-kinetic background motion (dynamic 3D ambient loops or high-contrast, context-relevant B-roll) that changes every 1.5 to 2.5 seconds.",
-    "Zero redundant captions; utilizing a single, perfectly timed, word-by-word kinetic text highlight system in the optical center.",
-    "Aggressive pattern interrupts like aggressive zoom punches, glitch effects, or sudden scale shifts synchronized with audio transients."
+    "Hyper-kinetic kinetic typography with word-by-word pop animations and high-contrast color highlights",
+    "Fast-paced background B-roll or continuous looping abstract particle motion that prevents visual stagnation",
+    "Dynamic object scaling and camera pushes (subtle zooms) on every single scene transition to trick the brain into staying"
   ],
-  "recommended_renderer_shift": "Shift away from static multi-card rendering toward a Python-driven OpenCV/MoviePy or Remotion pipeline that overlays high-contrast kinetic typography onto dynamic, looping procedural backgrounds and fast-paced sliced archival stock.",
-  "updated_at": "2026-12-30 15:38 UTC"
+  "recommended_renderer_shift": "Shift from static card rendering to a lightweight programmatic FFmpeg and WebGL pipeline utilizing layered kinetic text over fast-cutting, royalty-free dynamic video loops.",
+  "updated_at": "2026-12-30 18:33 UTC"
 }
