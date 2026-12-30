@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Static cards, repetitive slides, and single-background templates over voiceover inherently trigger immediate swipe fatigue and earn an automatic 1/10 to 2/10 score.",
+  "strict_baseline_rule": "Static cards, plain color backgrounds, or repeating templates without constant motion and pattern interrupts are amateur garbage that will score an immediate 1/10 to 2/10 and trigger instant swipe-aways.",
   "top_performing_traits": [
-    "Non-stop sub-second visual pacing utilizing hyper-dynamic kinetic typography and contextual asset swapping instead of static text blocks.",
-    "Layered parallax motion graphics with high-contrast, shifting focal points that reset viewer attention every 3 to 4 seconds.",
-    "Zero redundant text overlays—completely stripping native auto-captions to prevent visual clutter and hierarchy confusion."
+    "Aggressive 3-second visual pattern interrupts using fast-zooming B-roll and cinematic stock footage instead of static graphics",
+    "Dynamic kinetic typography burned directly into the video frame with zero dependence on YouTube's overlapping auto-generated captions",
+    "Subtle micro-animations, camera panning (Ken Burns effect), and rapid-fire visual layering every 1.5 to 2 seconds to reset viewer attention"
   ],
-  "recommended_renderer_shift": "Shift away from rigid card-based layouts toward programmatic frame generation using Python libraries like 'movis' or customized Manim/Pygame pipelines to drive procedural vector motion and seamless multi-layer compositing.",
-  "updated_at": "2026-12-30 09:40 UTC"
+  "recommended_renderer_shift": "Transition away from static HTML/CSS card rendering toward programmatic FFmpeg-driven video composition combined with Python-scripted asset assembly for high-speed, dynamic motion graphics.",
+  "updated_at": "2026-12-30 12:35 UTC"
 }
