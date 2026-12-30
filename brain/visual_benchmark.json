@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "A faceless Short relying on static colored backgrounds, repeating cards, or stagnant text slides inherently triggers instant swipe-away behavior and earns a failing 1/10 to 2/10.",
+  "strict_baseline_rule": "Static cards, repetitive slides, and single-background templates over voiceover inherently trigger immediate swipe fatigue and earn an automatic 1/10 to 2/10 score.",
   "top_performing_traits": [
-    "Hyper-kinetic, rhythm-synced kinetic typography that changes scale and weight every 0.8 seconds to lock in eye movement.",
-    "Dynamic, contextual B-roll or generative motion graphics that completely swap out every 1.5 to 2 seconds to reset dopamine.",
-    "Asymmetric framing utilizing aggressive high-contrast color grading, split-screen overlays, and directional depth-of-field blur."
+    "Non-stop sub-second visual pacing utilizing hyper-dynamic kinetic typography and contextual asset swapping instead of static text blocks.",
+    "Layered parallax motion graphics with high-contrast, shifting focal points that reset viewer attention every 3 to 4 seconds.",
+    "Zero redundant text overlays—completely stripping native auto-captions to prevent visual clutter and hierarchy confusion."
   ],
-  "recommended_renderer_shift": "Transition completely away from static card templates to a programmatic FFmpeg and headless Chromium pipeline that composites real-time WebGL/CSS animations with randomized sub-clip B-roll feeds.",
-  "updated_at": "2026-12-30 06:47 UTC"
+  "recommended_renderer_shift": "Shift away from rigid card-based layouts toward programmatic frame generation using Python libraries like 'movis' or customized Manim/Pygame pipelines to drive procedural vector motion and seamless multi-layer compositing.",
+  "updated_at": "2026-12-30 09:40 UTC"
 }
