@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Static cards and repeated slides scream low-effort slideshows, instantly triggering the swipe reflex and earning a failing 1-2/10.",
+  "strict_baseline_rule": "A faceless Short relying on static colored backgrounds, repeating cards, or stagnant text slides inherently triggers instant swipe-away behavior and earns a failing 1/10 to 2/10.",
   "top_performing_traits": [
-    "Relentless kinetic typography with word-by-word color highlighting that forces the eye to track the center of the frame",
-    "High-contrast, hyper-zoomed cinematic B-roll or generative texture loops running behind every single sentence to eliminate dead air",
-    "Aggressive visual resets every 1.5 to 2.5 seconds using sudden scale changes, screen shakes, or graphic pop-ups to reset viewer attention"
+    "Hyper-kinetic, rhythm-synced kinetic typography that changes scale and weight every 0.8 seconds to lock in eye movement.",
+    "Dynamic, contextual B-roll or generative motion graphics that completely swap out every 1.5 to 2 seconds to reset dopamine.",
+    "Asymmetric framing utilizing aggressive high-contrast color grading, split-screen overlays, and directional depth-of-field blur."
   ],
-  "recommended_renderer_shift": "Shift away from static UI cards toward a Python-driven PIL/MoviePy or Remotion pipeline utilizing pre-rendered motion backgrounds, dynamic text chunking, and programmatic pan-and-zoom (Ken Burns effect) on high-contrast visual assets.",
-  "updated_at": "2026-12-30 03:42 UTC"
+  "recommended_renderer_shift": "Transition completely away from static card templates to a programmatic FFmpeg and headless Chromium pipeline that composites real-time WebGL/CSS animations with randomized sub-clip B-roll feeds.",
+  "updated_at": "2026-12-30 06:47 UTC"
 }
