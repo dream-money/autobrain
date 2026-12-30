@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Static cards, plain background loops, and simple text slides get an automatic 1/10 to 2/10 because modern 2026 audiences swipe away instantly from zero-motion visual debt.",
+  "strict_baseline_rule": "Static cards, plain background shifts, and repeated templates are instant swerves that earn a 1-2/10 because modern viewers demand hyper-kinetic, fluid visual motion every 1.5 seconds.",
   "top_performing_traits": [
-    "High-velocity hyper-kinetic kinetic typography with zero caption duplication",
-    "Continuous procedural background motion or dynamic 3D-styled geometric visual metaphors",
-    "Aggressive pattern interrupts every 1.5 to 2 seconds utilizing scale zooms, lighting shifts, or micro-scene transitions"
+    "Relentless kinetic typography and text masking that reacts to speech cadence rather than static word blocks",
+    "High-contrast, context-specific 3D background loops and rapid B-roll cuts matched to the exact emotional beat",
+    "Dynamic framing shifts, sudden punch-ins, and contextual visual metaphors replacing boring text boxes entirely"
   ],
-  "recommended_renderer_shift": "Pivot fully to Manim (Python-based programmatic mathematical and 3D vector animation) combined with local Blender headless CLI automation for zero-cost, infinitely scalable, high-retention motion graphics.",
-  "updated_at": "2026-12-29 21:29 UTC"
+  "recommended_renderer_shift": "Transition away from multi-layered static card layouts to a Python-driven MoviePy/FFmpeg pipeline utilizing programmatic keyframe scaling, dynamic pan/zoom on stock video loops, and single-source animated ASS subtitles.",
+  "updated_at": "2026-12-30 00:31 UTC"
 }
