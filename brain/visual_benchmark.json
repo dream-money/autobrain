@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Relying on static cards, plain colored backgrounds, or repeated slide layouts over a voiceover produces a brain-dead visual experience that triggers immediate viewer swipe-away and deserves a brutal 1/10 to 2/10 rating.",
+  "strict_baseline_rule": "Static cards, plain background slides, and repetitive layouts are instant 1-2/10 failures because modern short-form viewers demand non-stop optical stimuli and environmental shifts every 1.5 seconds to prevent immediate swiping.",
   "top_performing_traits": [
-    "Ceaseless micro-motion: dynamic pan-and-zoom camera movements, shifting particle fields, or procedural 3D elements that prevent any single frame from remaining static for more than 1.5 seconds.",
-    "Flawless typography hierarchy utilizing clean, localized kinetic typography that entirely eliminates redundant auto-generated top captions to prevent visual clutter.",
-    "Seamless infinite loop architecture where the closing sentence transitions fluidly back into the opening hook, multiplying Average Percentage Viewed (APV) past 100%."
+    "Hyper-kinetic, custom-styled kinetic typography that pops word-by-word with color coding instead of lazy top-layer auto-captions",
+    "Continuous, high-contrast background motion (e.g., stylized 3D loops, shifting abstract particle streams, or relevant thematic B-roll)",
+    "Dynamic object scaling and aggressive camera pushes/pulls that re-frame the focal point on every single beat change"
   ],
-  "recommended_renderer_shift": "Pivot to procedural Python-based rendering via Manim combined with FFmpeg automation to generate hyper-engaging, math-driven 3D animations and data-dense visual metaphors natively on free CPU hardware.",
-  "updated_at": "2026-12-31 03:40 UTC"
+  "recommended_renderer_shift": "Transition entirely to programmatic HTML/CSS/JS canvas overlays rendered via headless Chromium or advanced FFmpeg filtergraphs with hardware acceleration, utilizing pre-rendered WebM video textures for backgrounds rather than flat CSS colors.",
+  "updated_at": "2026-12-31 09:42 UTC"
 }
