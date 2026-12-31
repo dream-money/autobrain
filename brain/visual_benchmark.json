@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Static cards and boring colored slides score 1/2 because modern audiences instantly swipe away from unmoving visual wallpaper.",
+  "strict_baseline_rule": "Static cards and boring slides are instant swipe magnets that fail algorithm retention and deserve a definitive 1-2/10 score.",
   "top_performing_traits": [
-    "Hyper-kinetic kinetic typography with word-by-word pop animations and high-contrast color highlights",
-    "Fast-paced background B-roll or continuous looping abstract particle motion that prevents visual stagnation",
-    "Dynamic object scaling and camera pushes (subtle zooms) on every single scene transition to trick the brain into staying"
+    "Hyper-dynamic kinetic typography that pulses, tracks, and changes weight in sync with audio accents",
+    "Continuous, high-contrast background motion (e.g., stylized 3D loops, textured grain, or thematic B-roll) that never sits still",
+    "Intentional focal-point shifts and sudden prop/graphic pop-outs every 1.5 to 2 seconds to reset viewer attention"
   ],
-  "recommended_renderer_shift": "Shift from static card rendering to a lightweight programmatic FFmpeg and WebGL pipeline utilizing layered kinetic text over fast-cutting, royalty-free dynamic video loops.",
-  "updated_at": "2026-12-30 18:33 UTC"
+  "recommended_renderer_shift": "Shift away from rigid CSS card layouts toward lightweight FFmpeg-driven dynamic overlays combined with pre-rendered WebM motion backgrounds and programmatic kinetic text injection.",
+  "updated_at": "2026-12-31 00:31 UTC"
 }
