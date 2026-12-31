@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Static cards, plain background slides, and repetitive layouts are instant 1-2/10 failures because modern short-form viewers demand non-stop optical stimuli and environmental shifts every 1.5 seconds to prevent immediate swiping.",
+  "strict_baseline_rule": "Static cards, basic text overlays, and unmoving slides over stock footage instantly induce viewer fatigue and will automatically be graded a 1/10 or 2/10.",
   "top_performing_traits": [
-    "Hyper-kinetic, custom-styled kinetic typography that pops word-by-word with color coding instead of lazy top-layer auto-captions",
-    "Continuous, high-contrast background motion (e.g., stylized 3D loops, shifting abstract particle streams, or relevant thematic B-roll)",
-    "Dynamic object scaling and aggressive camera pushes/pulls that re-frame the focal point on every single beat change"
+    "Hyper-kinetic, word-by-word bouncing typography with dynamic color-coding for emotional emphasis",
+    "Continuous optical scaling, rapid camera zoom-ins, and aggressive multi-layer parallax shifts every 1.5 to 2 seconds",
+    "Flickering sub-text contextual flashes and dynamic framing elements that trick the human eye into constant scanning"
   ],
-  "recommended_renderer_shift": "Transition entirely to programmatic HTML/CSS/JS canvas overlays rendered via headless Chromium or advanced FFmpeg filtergraphs with hardware acceleration, utilizing pre-rendered WebM video textures for backgrounds rather than flat CSS colors.",
-  "updated_at": "2026-12-31 09:42 UTC"
+  "recommended_renderer_shift": "Transition completely away from static card overlays and adopt a Python-driven Manim or Pillow/MoviePy kinetic text-generation pipeline featuring procedural particle backgrounds, dynamic word scaling, and automated multi-layer optical zoom cuts.",
+  "updated_at": "2026-12-31 15:38 UTC"
 }
