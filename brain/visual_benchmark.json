@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Static cards, basic text overlays, and unmoving slides over stock footage instantly induce viewer fatigue and will automatically be graded a 1/10 or 2/10.",
+  "strict_baseline_rule": "Static cards, plain slides, and repeating background templates over basic stock footage are instantly penalized as 1/10 to 2/10 failures because they cause user drop-off in the first 2 seconds.",
   "top_performing_traits": [
-    "Hyper-kinetic, word-by-word bouncing typography with dynamic color-coding for emotional emphasis",
-    "Continuous optical scaling, rapid camera zoom-ins, and aggressive multi-layer parallax shifts every 1.5 to 2 seconds",
-    "Flickering sub-text contextual flashes and dynamic framing elements that trick the human eye into constant scanning"
+    "Hyper-kinetic, word-by-word bouncing typography with dynamic color highlights on high-retention keywords",
+    "Continuous sub-second visual pacing through aggressive scale-punching, camera zooms, and multi-layered cutaways",
+    "Asynchronous foreground elements moving independently from background depth to trick the eye into deep engagement"
   ],
-  "recommended_renderer_shift": "Transition completely away from static card overlays and adopt a Python-driven Manim or Pillow/MoviePy kinetic text-generation pipeline featuring procedural particle backgrounds, dynamic word scaling, and automated multi-layer optical zoom cuts.",
-  "updated_at": "2026-12-31 15:38 UTC"
+  "recommended_renderer_shift": "Transition away from static CSS/HTML container cards toward programmatic canvas-based kinetic text rendering combined with multi-layer Ken Burns zoom pipelines and frame-accurate sprite overlays.",
+  "updated_at": "2026-12-31 18:32 UTC"
 }
