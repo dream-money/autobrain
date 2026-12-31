@@ -1,10 +1,8 @@
 {
-  "score": 8,
-  "critique": "The visual layout is clean with consistent branding and good hierarchy, but the color palette abruptly shifts to an unrelated green in frame 2 without stylistic justification. Frame 3 features a very dark, low-contrast text color that hurts readability against the background.",
-  "use_subtitles": false,
+  "score": 4,
+  "critique": "The video relies heavily on static container cards and repetitive template layouts over stock video backgrounds, resulting in low visual engagement compared to top-tier Shorts. While the color palette and contrast are clean, the lack of hyper-kinetic typography, dynamic scaling, and frequent optical shifts causes the content to feel like a static presentation rather than high-retention video.",
   "avoid_next_time": [
-    "abrupt color scheme changes across frames",
-    "low contrast text on dark backgrounds"
-  ],
-  "next_bg_style": "radial"
+    "Replace static centered cards and bullet lists with aggressive, word-by-word kinetic typography and shifting overlays.",
+    "Eliminate repetitive structural layouts across scenes to prevent viewer fatigue and immediate swiping."
+  ]
 }

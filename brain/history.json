@@ -52,5 +52,12 @@
     "stayed_to_watch": 0.0,
     "retention": 0.0,
     "avg_view_duration": 0.0
+  },
+  {
+    "date": "2026-12-31 14:00 UTC",
+    "video_id": "HAaeIkypx2I",
+    "title": "The Cognitive Phantom Loop",
+    "broll_scenes": 6,
+    "duration": 30.5
   }
 ]
