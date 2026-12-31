@@ -35,11 +35,11 @@
     "scenes": 6,
     "duration": 30.9,
     "learning_note": "Disabled platform auto-captions entirely, eliminated duplicate text, and varied layout types across all six scenes to maximize retention.",
-    "analytics_views": 0,
-    "engaged_views": 0,
-    "stayed_to_watch": 0.0,
-    "retention": 0.0,
-    "avg_view_duration": 0.0
+    "analytics_views": 58,
+    "engaged_views": 25,
+    "stayed_to_watch": 43.1,
+    "retention": 69.0,
+    "avg_view_duration": 21.0
   },
   {
     "date": "2026-12-29 14:44 UTC",
@@ -47,9 +47,9 @@
     "title": "Why Smart People Fall For This Trap",
     "broll_scenes": 0,
     "duration": 33.0,
-    "analytics_views": 0,
-    "engaged_views": 0,
-    "stayed_to_watch": 0.0,
+    "analytics_views": 7,
+    "engaged_views": 1,
+    "stayed_to_watch": 14.3,
     "retention": 0.0,
     "avg_view_duration": 0.0
   },
