@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Static cards and boring slides are instant swipe magnets that fail algorithm retention and deserve a definitive 1-2/10 score.",
+  "strict_baseline_rule": "Relying on static cards, plain colored backgrounds, or repeated slide layouts over a voiceover produces a brain-dead visual experience that triggers immediate viewer swipe-away and deserves a brutal 1/10 to 2/10 rating.",
   "top_performing_traits": [
-    "Hyper-dynamic kinetic typography that pulses, tracks, and changes weight in sync with audio accents",
-    "Continuous, high-contrast background motion (e.g., stylized 3D loops, textured grain, or thematic B-roll) that never sits still",
-    "Intentional focal-point shifts and sudden prop/graphic pop-outs every 1.5 to 2 seconds to reset viewer attention"
+    "Ceaseless micro-motion: dynamic pan-and-zoom camera movements, shifting particle fields, or procedural 3D elements that prevent any single frame from remaining static for more than 1.5 seconds.",
+    "Flawless typography hierarchy utilizing clean, localized kinetic typography that entirely eliminates redundant auto-generated top captions to prevent visual clutter.",
+    "Seamless infinite loop architecture where the closing sentence transitions fluidly back into the opening hook, multiplying Average Percentage Viewed (APV) past 100%."
   ],
-  "recommended_renderer_shift": "Shift away from rigid CSS card layouts toward lightweight FFmpeg-driven dynamic overlays combined with pre-rendered WebM motion backgrounds and programmatic kinetic text injection.",
-  "updated_at": "2026-12-31 00:31 UTC"
+  "recommended_renderer_shift": "Pivot to procedural Python-based rendering via Manim combined with FFmpeg automation to generate hyper-engaging, math-driven 3D animations and data-dense visual metaphors natively on free CPU hardware.",
+  "updated_at": "2026-12-31 03:40 UTC"
 }
