@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Static cards and unchanging slides are visual poison that destroy retention and automatically warrant a 1/10 or 2/10 failure score.",
+  "strict_baseline_rule": "Static cards, repetitive slide templates, and unmoving text over generic stock footage instantly trigger user fatigue and earn a failing 1/10 to 2/10 because they lack the hyper-kinetic visual novelty required to stop the scroll.",
   "top_performing_traits": [
-    "Hyper-kinetic, word-by-word highlighted text animations with random scale and bounce effects",
-    "Rapid-fire visual context shifts every 1.5 to 2 seconds using high-contrast thematic B-roll or dynamic generated shapes",
-    "Asymmetric layout structures and optical zoom movements that trick the brain into maintaining active visual focus"
+    "Word-by-word kinetic typography with aggressive scale, weight, and color pops on every single syllable",
+    "Continuous sub-shot changes and dynamic camera zooming/panning every 1.5 to 2 seconds to prevent cognitive habituation",
+    "Textured, layered visual compositions utilizing high-contrast masked cutouts, glitch overlays, and ambient particle depth instead of flat solid backgrounds"
   ],
-  "recommended_renderer_shift": "Shift away from static HTML card overlays to programmatic, frame-by-frame canvas rendering utilizing Python's Pillow/OpenCV libraries to generate high-velocity kinetic typography and dynamic pan-and-zoom image pipelines natively on the CPU.",
-  "updated_at": "2027-01-01 00:33 UTC"
+  "recommended_renderer_shift": "Pivot away from single-layer template renderers toward a Python-driven PIL/MoviePy or Remotion pipeline that programmatically stitches custom SVG vector shapes, multi-layered kinetic text tracks, and aggressive procedural zooms directly via code.",
+  "updated_at": "2027-01-01 03:44 UTC"
 }
