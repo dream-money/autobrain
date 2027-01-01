@@ -76,5 +76,13 @@
     "stayed_to_watch": 0.0,
     "retention": 0.0,
     "avg_view_duration": 0.0
+  },
+  {
+    "date": "2027-01-01 09:00 UTC",
+    "video_id": "qB0SW6GOlZQ",
+    "title": "The Dopamine Time-Borrower",
+    "voice": "en-US-BrianMultilingualNeural",
+    "broll_scenes": 10,
+    "duration": 28.0
   }
 ]
