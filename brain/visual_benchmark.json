@@ -1,11 +1,11 @@
 {
   "target_score": 8,
-  "strict_baseline_rule": "Relying on static cards, slides, or basic colored backgrounds over generic stock footage instantly flattens viewer retention, condemning the Short to a 1/10 or 2/10 failure due to complete lack of visual stimuli.",
+  "strict_baseline_rule": "Static cards and unchanging slides are visual poison that destroy retention and automatically warrant a 1/10 or 2/10 failure score.",
   "top_performing_traits": [
-    "Word-by-word hyper-kinetic typography with dynamic scaling and color pops timed precisely to audio transients",
-    "Continuous procedural camera movement, zooms, and spatial optical shifts that prevent visual fatigue",
-    "Algorithmic 2D/3D mathematical and geometric motion graphics replacing static stock video containers"
+    "Hyper-kinetic, word-by-word highlighted text animations with random scale and bounce effects",
+    "Rapid-fire visual context shifts every 1.5 to 2 seconds using high-contrast thematic B-roll or dynamic generated shapes",
+    "Asymmetric layout structures and optical zoom movements that trick the brain into maintaining active visual focus"
   ],
-  "recommended_renderer_shift": "Transition away from static template overlays toward a fully programmatic Python Manim and FFmpeg rendering pipeline to generate high-velocity 2D/3D motion graphics and kinetic text natively on CPU.",
-  "updated_at": "2026-12-31 21:27 UTC"
+  "recommended_renderer_shift": "Shift away from static HTML card overlays to programmatic, frame-by-frame canvas rendering utilizing Python's Pillow/OpenCV libraries to generate high-velocity kinetic typography and dynamic pan-and-zoom image pipelines natively on the CPU.",
+  "updated_at": "2027-01-01 00:33 UTC"
 }
